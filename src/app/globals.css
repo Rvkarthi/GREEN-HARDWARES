@@ -1,26 +1,55 @@
 @import "tailwindcss";
 
+@theme {
+  --color-forest: #123D2A;
+  --color-forest-dark: #0B2419;
+  --color-forest-light: #1A543A;
+  --color-cream: #F5F1E7;
+  --color-cream-light: #FAF8F4;
+  --color-cream-card: #FFFFFF;
+  --color-lime-accent: #D5F36A;
+  --color-lime-hover: #C5E558;
+  --color-muted-text: #66736A;
+  --color-brand-border: #E3DDD0;
+  --color-brand-dark: #081B13;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #F5F1E7;
+  --foreground: #0B2419;
+  --primary: #123D2A;
+  --primary-foreground: #F5F1E7;
+  --accent: #D5F36A;
+  --accent-foreground: #0B2419;
+  --muted: #66736A;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F5F1E7;
+}
+::-webkit-scrollbar-thumb {
+  background: #C4BEAF;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #123D2A;
+}
+
+/* Smooth selection */
+::selection {
+  background: #D5F36A;
+  color: #0B2419;
 }

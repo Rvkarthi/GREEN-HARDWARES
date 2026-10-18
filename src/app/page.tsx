@@ -1,69 +1,98 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import React, { useState, useEffect } from "react";
+import { Navbar } from "@/components/layout/navbar";
+import { ScrollExpansionHero } from "@/components/ui/scroll-expansion-hero";
+import { TrustIndicators } from "@/components/home/trust-indicators";
+import { CategorySection } from "@/components/home/category-section";
+import { FeaturedProducts } from "@/components/home/featured-products";
+import { BrandsSection } from "@/components/home/brands-section";
+import { WhyChooseUs } from "@/components/home/why-choose-us";
+import { BuildingMaterialsBanner } from "@/components/home/building-materials-banner";
+import { StoreIntroduction } from "@/components/home/store-introduction";
+import { ContactSection } from "@/components/home/contact-section";
+import { WhatsAppCtaBanner } from "@/components/home/whatsapp-cta-banner";
+import { Footer } from "@/components/layout/footer";
+import { CartDrawer } from "@/components/cart/cart-drawer";
+import {
+  getCompanyConfig,
+  getCategories,
+  getProducts,
+  defaultCompany,
+  defaultCategories,
+  defaultProducts,
+} from "@/lib/data-provider";
+
+export default function HomePage() {
+  const [company, setCompany] = useState(defaultCompany);
+  const [categories, setCategories] = useState(defaultCategories);
+  const [products, setProducts] = useState(defaultProducts);
+
+  useEffect(() => {
+    const handleUpdate = () => {
+      setCompany(getCompanyConfig());
+      setCategories(getCategories());
+      setProducts(getProducts());
+    };
+    window.addEventListener("gh-data-updated", handleUpdate);
+    return () => window.removeEventListener("gh-data-updated", handleUpdate);
+  }, []);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="min-h-screen bg-[#F5F1E7] text-[#0B2419]">
+      {/* Sticky Header Navigation */}
+      <Navbar />
+
+      <main>
+        {/* 1. Hero with Scroll Expansion Animation */}
+        <ScrollExpansionHero
+          eyebrow="YOUR TRUSTED HARDWARE PARTNER"
+          headline="Everything You Need to Build Better."
+          description="From quality paints and plumbing essentials to electrical supplies, water tanks, and powerful pumps — find the right materials for every project."
+          primaryCtaText="Explore Products"
+          primaryCtaLink="#categories"
+          secondaryCtaText="Contact on WhatsApp"
+          whatsAppNumber={company.whatsapp}
+          trustIndicators={[
+            "Quality Products",
+            "Trusted Brands",
+            "Personal Assistance",
+          ]}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+        {/* 2. Trust Indicators */}
+        <TrustIndicators />
+
+        {/* 3. Shop by Category */}
+        <CategorySection categories={categories} />
+
+        {/* 4. Featured Products */}
+        <FeaturedProducts products={products} />
+
+        {/* 5. Popular Brands */}
+        <BrandsSection />
+
+        {/* 6. Why Choose Green Hardwares (with Tamil Tagline) */}
+        <WhyChooseUs />
+
+        {/* 7. Building-Materials Promotional Banner */}
+        <BuildingMaterialsBanner />
+
+        {/* 8. Store Introduction */}
+        <StoreIntroduction />
+
+        {/* 9. Contact / Location Section */}
+        <ContactSection />
+
+        {/* 10. WhatsApp Call-to-Action */}
+        <WhatsAppCtaBanner />
       </main>
+
+      {/* 11. Complete Footer */}
+      <Footer />
+
+      {/* Global Slide-Over Cart Drawer */}
+      <CartDrawer />
     </div>
   );
 }

@@ -1,0 +1,61 @@
+{
+  "name": "Green Hardwares",
+  "tagline": "Everything You Need to Build Better",
+  "tamilTagline": "வீடு, கடை, அலுவலகம் உள்ளிட்ட அனைத்து தேவைகளுக்கும் தரமான பொருட்கள்.",
+  "description": "Your trusted retail and wholesale supplier of premier hardware, sanitaryware, plumbing lines, electricals, paints, and building materials in Tamil Nadu.",
+  "address": {
+    "street": "Main Road, Near Town Bus Stand",
+    "landmark": "Opposite Agricultural Co-op Bank",
+    "city": "Dindigul",
+    "district": "Dindigul District",
+    "state": "Tamil Nadu",
+    "pincode": "624001",
+    "country": "India"
+  },
+  "phone": "+91 63816 44177",
+  "whatsapp": "6381644177",
+  "email": "contact@greenhardwares.com",
+  "businessHours": [
+    {
+      "days": "Monday – Saturday",
+      "hours": "8:30 AM – 9:00 PM"
+    },
+    {
+      "days": "Sunday",
+      "hours": "9:00 AM – 2:00 PM"
+    }
+  ],
+  "socialLinks": [
+    {
+      "platform": "WhatsApp",
+      "url": "https://wa.me/916381644177"
+    },
+    {
+      "platform": "Google Maps",
+      "url": "https://maps.google.com"
+    }
+  ],
+  "seo": {
+    "siteTitle": "Green Hardwares | Building Materials, Plumbing, Electrical & Paints Store in Tamil Nadu",
+    "siteDescription": "Green Hardwares provides genuine plumbing pipes, electrical fixtures, Asian Paints, Vectus water tanks, pumps, PVC doors, and construction materials across Tamil Nadu.",
+    "keywords": [
+      "Green Hardwares",
+      "Hardware store Tamil Nadu",
+      "Plumbing pipes Tamil Nadu",
+      "Vectus water tanks",
+      "Finolex pipes",
+      "Asian Paints dealer",
+      "Building materials store",
+      "Electrical supplies",
+      "PVC doors fittings"
+    ],
+    "productionDomain": "https://greenhardwares.com"
+  },
+  "brandColors": {
+    "forestGreen": "#123D2A",
+    "deepGreen": "#0B2419",
+    "warmCream": "#F5F1E7",
+    "limeAccent": "#D5F36A",
+    "mutedText": "#66736A"
+  }
+}
