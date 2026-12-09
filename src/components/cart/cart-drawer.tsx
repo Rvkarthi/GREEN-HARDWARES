@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { X, Trash2, Plus, Minus, MessageSquare, ShoppingBag, ArrowRight } from "lucide-react";
+import { X, Trash2, Plus, Minus, MessageSquare, ShoppingCart, ArrowRight } from "lucide-react";
 import { useCart } from "@/context/cart-context";
 import { formatINR } from "@/lib/utils";
 
@@ -45,18 +45,18 @@ export function CartDrawer() {
           <div className="p-5 border-b border-[#E3DDD0] bg-[#F5F1E7] flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-[#123D2A] text-[#D5F36A] flex items-center justify-center font-bold">
-                <ShoppingBag className="w-5 h-5" />
+                <ShoppingCart className="w-5 h-5" />
               </div>
               <div>
                 <h2 className="font-bold text-lg text-[#0B2419]">Your Cart</h2>
-                <p className="text-xs text-[#66736A]">
+                <p className="text-xs text-[#5F6C63]">
                   {totalItemCount} {totalItemCount === 1 ? "item" : "items"} selected
                 </p>
               </div>
             </div>
             <button
               onClick={() => setIsCartOpen(false)}
-              className="p-2 rounded-lg text-[#66736A] hover:text-[#0B2419] hover:bg-black/5 transition"
+              className="p-2 rounded-lg text-[#5F6C63] hover:text-[#0B2419] hover:bg-black/5 transition"
               aria-label="Close Cart"
             >
               <X className="w-5 h-5" />
@@ -67,11 +67,11 @@ export function CartDrawer() {
           <div className="flex-1 overflow-y-auto p-5 space-y-4">
             {items.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center py-12 px-4">
-                <div className="w-16 h-16 rounded-full bg-[#E3DDD0]/50 flex items-center justify-center text-[#66736A] mb-4">
-                  <ShoppingBag className="w-8 h-8 opacity-40" />
+                <div className="w-16 h-16 rounded-full bg-[#E3DDD0]/50 flex items-center justify-center text-[#5F6C63] mb-4">
+                  <ShoppingCart className="w-8 h-8 opacity-40" />
                 </div>
                 <h3 className="font-semibold text-lg text-[#0B2419] mb-1">Your cart is empty</h3>
-                <p className="text-sm text-[#66736A] max-w-xs mb-6">
+                <p className="text-sm text-[#5F6C63] max-w-xs mb-6">
                   Explore our premium hardware, plumbing, paints, and electrical materials to add items.
                 </p>
                 <button
@@ -115,7 +115,7 @@ export function CartDrawer() {
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
                             </div>
-                            <p className="text-[11px] text-[#66736A]">
+                            <p className="text-[11px] text-[#5F6C63]">
                               Brand: <span className="font-medium text-[#0B2419]">{p.brand}</span> · {p.unit}
                             </p>
                           </div>
@@ -125,7 +125,7 @@ export function CartDrawer() {
                               {typeof p.price === "number" ? (
                                 formatINR(p.price * item.quantity)
                               ) : (
-                                <span className="text-[#66736A] font-normal italic">
+                                <span className="text-[#5F6C63] font-normal italic">
                                   Enquire for Price
                                 </span>
                               )}
@@ -173,7 +173,7 @@ export function CartDrawer() {
                     Optional Order Details
                   </h4>
                   <div>
-                    <label className="block text-[11px] font-medium text-[#66736A] mb-1">
+                    <label className="block text-[11px] font-medium text-[#5F6C63] mb-1">
                       Your Name / Contractor Business
                     </label>
                     <input
@@ -185,7 +185,7 @@ export function CartDrawer() {
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-medium text-[#66736A] mb-1">
+                    <label className="block text-[11px] font-medium text-[#5F6C63] mb-1">
                       Delivery Location / Specific Inquiries
                     </label>
                     <textarea
@@ -212,7 +212,7 @@ export function CartDrawer() {
                   </span>
                 </div>
                 {hasEnquiryItems && (
-                  <p className="text-[11px] text-[#66736A]">
+                  <p className="text-[11px] text-[#5F6C63]">
                     * Cart contains items priced on enquiry. Total excludes these items.
                   </p>
                 )}
@@ -227,7 +227,7 @@ export function CartDrawer() {
                 <ArrowRight className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" />
               </button>
 
-              <p className="text-[10px] text-center text-[#66736A] leading-tight">
+              <p className="text-[10px] text-center text-[#5F6C63] leading-tight">
                 Clicking opens WhatsApp with your itemized bill. Green Hardwares staff will review stock, delivery details, and final payment with you directly.
               </p>
             </div>

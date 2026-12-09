@@ -1,0 +1,9 @@
+# robots.txt for Green Hardwares
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /admin/
+Disallow: /admin
+
+# Sitemap location (update domain in company.json when deploying to production)
+Sitemap: https://greenhardwares.com/sitemap.xml

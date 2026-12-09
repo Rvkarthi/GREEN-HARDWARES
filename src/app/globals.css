@@ -9,7 +9,7 @@
   --color-cream-card: #FFFFFF;
   --color-lime-accent: #D5F36A;
   --color-lime-hover: #C5E558;
-  --color-muted-text: #66736A;
+  --color-muted-text: #5F6C63;
   --color-brand-border: #E3DDD0;
   --color-brand-dark: #081B13;
 }
@@ -21,7 +21,7 @@
   --primary-foreground: #F5F1E7;
   --accent: #D5F36A;
   --accent-foreground: #0B2419;
-  --muted: #66736A;
+  --muted: #5F6C63;
 }
 
 body {
@@ -52,4 +52,50 @@ body {
 ::selection {
   background: #D5F36A;
   color: #0B2419;
+}
+
+/* Infinite Marquee Text Scroll Animations */
+@keyframes marquee-scroll-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-33.333333%);
+  }
+}
+
+@keyframes marquee-scroll-right {
+  0% {
+    transform: translateX(-33.333333%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll-left 40s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll-right 42s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-left:hover,
+.animate-marquee-right:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+    overflow-x: auto;
+  }
 }

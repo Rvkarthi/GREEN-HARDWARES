@@ -1,0 +1,73 @@
+/**
+ * variables.css — Green Hardwares Design Tokens
+ * Premium, earthy, tactile hardware store brand system.
+ */
+
+:root {
+  /* Brand Palette */
+  --color-forest: #123D2A;
+  --color-forest-dark: #0B2419;
+  --color-forest-light: #1A543A;
+  --color-forest-surface: #0E3021;
+  --color-cream: #F5F1E7;
+  --color-cream-light: #FAF8F4;
+  --color-cream-card: #FFFFFF;
+  --color-cream-hover: #ECE6D8;
+  --color-lime: #D5F36A;
+  --color-lime-hover: #C5E558;
+  --color-lime-dim: rgba(213, 243, 106, 0.15);
+  --color-lime-border: rgba(213, 243, 106, 0.3);
+  --color-muted: #66736A;
+  --color-muted-light: #8E9B92;
+  --color-border: #E3DDD0;
+  --color-border-dark: #1E4E37;
+  --color-dark: #081B13;
+
+  /* Semantic Status Colors */
+  --color-success-bg: #D1FAE5;
+  --color-success-text: #065F46;
+  --color-success-border: #A7F3D0;
+  --color-warning-bg: #FEF3C7;
+  --color-warning-text: #92400E;
+  --color-warning-border: #FDE68A;
+  --color-danger-bg: #FEE2E2;
+  --color-danger-text: #991B1B;
+  --color-danger-border: #FECACA;
+  --color-danger: #DC2626;
+  --color-danger-hover: #B91C1C;
+  --color-whatsapp: #25D366;
+  --color-whatsapp-hover: #20BD5A;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  /* Elevation & Shadows */
+  --shadow-xs: 0 1px 2px 0 rgba(11, 36, 25, 0.05);
+  --shadow-sm: 0 1px 3px 0 rgba(11, 36, 25, 0.08), 0 1px 2px -1px rgba(11, 36, 25, 0.08);
+  --shadow-md: 0 4px 6px -1px rgba(11, 36, 25, 0.09), 0 2px 4px -2px rgba(11, 36, 25, 0.09);
+  --shadow-lg: 0 10px 15px -3px rgba(11, 36, 25, 0.1), 0 4px 6px -4px rgba(11, 36, 25, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(11, 36, 25, 0.12), 0 8px 10px -6px rgba(11, 36, 25, 0.12);
+  --shadow-2xl: 0 25px 50px -12px rgba(11, 36, 25, 0.25);
+  --shadow-glow: 0 0 20px rgba(213, 243, 106, 0.4);
+
+  /* Border Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
+  --radius-full: 9999px;
+
+  /* Layout */
+  --container-max: 1280px;
+  --header-height: 72px;
+
+  /* Transitions */
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+}

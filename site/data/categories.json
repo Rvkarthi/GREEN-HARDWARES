@@ -1,0 +1,167 @@
+[
+  {
+    "id": "pvc-doors",
+    "slug": "pvc-doors-fittings",
+    "name": "PVC Doors & Door Fittings",
+    "shortDescription": "Waterproof PVC bathroom doors, digital print doors, hinges, latches, and handles.",
+    "detailedDescription": "Engineered for durability in humid areas like bathrooms, terraces, and utility rooms. High-grade PVC sections with heavy-duty hinges, handles, tower bolts, and lock sets.",
+    "iconName": "DoorClosed",
+    "image": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
+    "popularBrands": ["Sintex", "Rajshri", "Godrej", "Europa"],
+    "featuredOrder": 1
+  },
+  {
+    "id": "plumbing-pipes",
+    "slug": "plumbing-pipes-waterlines",
+    "name": "Plumbing Pipes & Water Line Materials",
+    "shortDescription": "CPVC, UPVC, PVC, and SWR pipes, elbows, tees, couplings, and solvent cements.",
+    "detailedDescription": "Commercial and residential grade pressure pipes for potable water, hot/cold distribution lines, and underground sewage. Certified lead-free and high-pressure rated.",
+    "iconName": "Pipette",
+    "image": "https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=800&q=80",
+    "popularBrands": ["Finolex", "Ashirvad", "Astral", "Supreme"],
+    "featuredOrder": 2
+  },
+  {
+    "id": "electrical",
+    "slug": "electrical-switches-accessories",
+    "name": "Electrical Switches & Accessories",
+    "shortDescription": "Modular switches, MCBs, distribution boards, conduits, and heavy-duty copper wiring.",
+    "detailedDescription": "Safe, fire-resistant modular plates, concealed wiring pipes, LED panels, distribution boards, and circuit protection systems for homes and commercial setups.",
+    "iconName": "Zap",
+    "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
+    "popularBrands": ["Havells", "Legrand", "Anchor", "Polycab"],
+    "featuredOrder": 3
+  },
+  {
+    "id": "paints",
+    "slug": "paints-painting-materials",
+    "name": "Paints & Painting Materials",
+    "shortDescription": "Interior/exterior emulsions, primers, enamels, waterproofing coats, and roller kits.",
+    "detailedDescription": "Complete range of premium wall coatings, weather-defense exterior paints, wood finishes, metal primers, sanding paper, putty, and professional roller sets.",
+    "iconName": "PaintBucket",
+    "image": "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=800&q=80",
+    "popularBrands": ["Asian Paints", "Berger", "Nippon", "Dulux"],
+    "featuredOrder": 4
+  },
+  {
+    "id": "water-tanks",
+    "slug": "vectus-water-tanks-products",
+    "name": "Vectus Water Tanks and Products",
+    "shortDescription": "Multi-layer anti-bacterial overhead water storage tanks, lofts, and underground sumps.",
+    "detailedDescription": "Authorized supplier of Vectus 3-layer, 4-layer, and heavy-gauge UV-stabilized overhead water storage tanks with threaded lids and food-grade interior lining.",
+    "iconName": "Layers",
+    "image": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80",
+    "popularBrands": ["Vectus", "Sintex", "Supreme"],
+    "featuredOrder": 5
+  },
+  {
+    "id": "hardware-fittings",
+    "slug": "hardware-fittings",
+    "name": "Hardware Fittings",
+    "shortDescription": "Stainless steel screws, fasteners, brackets, curtain rods, locks, and hinges.",
+    "detailedDescription": "Full assortment of architectural hardware: SS 304 hinges, mortise locks, padlocks, drawer channels, wire nails, anchor bolts, and heavy-duty wall brackets.",
+    "iconName": "Wrench",
+    "image": "https://images.unsplash.com/photo-1581783342308-f792dbdd27c5?auto=format&fit=crop&w=800&q=80",
+    "popularBrands": ["Godrej", "Link", "Ozone", "Hettich"],
+    "featuredOrder": 6
+  },
+  {
+    "id": "motors-pumps",
+    "slug": "motors-pumps",
+    "name": "Motors & Pumps",
+    "shortDescription": "Submersible borewell pumps, open-well pumps, domestic monoblocs, and pressure boosters.",
+    "detailedDescription": "High-efficiency copper-wound motors for agricultural fields, multi-storey residential water lift, and domestic pressure boosting systems.",
+    "iconName": "Cpu",
+    "image": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80",
+    "popularBrands": ["Crompton", "Kirloskar", "Texmo", "CRI"],
+    "featuredOrder": 7
+  },
+  {
+    "id": "engines-machinery",
+    "slug": "engines-machinery",
+    "name": "Engines & Machinery",
+    "shortDescription": "Agricultural diesel engines, portable generators, sprayers, and power tools.",
+    "detailedDescription": "Compact kerosene and diesel power units, demolition hammers, angle grinders, portable farm sprayers, and workshop equipment.",
+    "iconName": "Cog",
+    "image": "https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=800&q=80",
+    "popularBrands": ["Honda", "Kirloskar", "Bosch", "Makita"],
+    "featuredOrder": 8
+  },
+  {
+    "id": "taps-sanitary",
+    "slug": "taps-sanitary-items",
+    "name": "Taps & Sanitary Items",
+    "shortDescription": "Brass chrome-plated bib cocks, angle valves, health faucets, showers, and ceramic washbasins.",
+    "detailedDescription": "Designer chrome-plated and brass plumbing fixtures, overhead rain showers, PVC flushing cisterns, ceramic basins, and drain waste couplings.",
+    "iconName": "Droplet",
+    "image": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80",
+    "popularBrands": ["Parryware", "Jaquar", "Watertec", "Hindware"],
+    "featuredOrder": 9
+  },
+  {
+    "id": "construction-materials",
+    "slug": "construction-maintenance-materials",
+    "name": "Construction & Maintenance Materials",
+    "shortDescription": "Waterproofing chemicals, tile adhesives, white cement, wire mesh, and safety tools.",
+    "detailedDescription": "Site-ready waterproofing compounds, grout admixtures, trowels, measuring tapes, binding wires, cutting wheels, and core building maintenance consumables.",
+    "iconName": "Building2",
+    "image": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80",
+    "popularBrands": ["Dr. Fixit", "Roff", "Birla White", "Bosch"],
+    "featuredOrder": 10
+  },
+  {
+    "id": "tarpaulins-utility",
+    "slug": "tarpaulins-ropes-utility",
+    "name": "Tarpaulins & Utility Materials",
+    "shortDescription": "Heavy-duty HDPE tarpaulins, nylon ropes, buckets, tubs, and protective sheets.",
+    "detailedDescription": "Weatherproof protective covers for agriculture produce, trucks, and building sites alongside nylon cords, twines, buckets, tubs, and household utility supplies.",
+    "iconName": "ShieldCheck",
+    "image": "https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?auto=format&fit=crop&w=800&q=80",
+    "popularBrands": ["Silpaulin", "Tufrope", "Supreme", "Ravi"],
+    "featuredOrder": 11
+  },
+  {
+    "id": "hand-power-tools",
+    "slug": "hand-tools-power-tools",
+    "name": "Hand Tools & Power Tools",
+    "shortDescription": "Hammers, pliers, spanners, screwdrivers, drill machines, and cutting accessories.",
+    "detailedDescription": "Professional and DIY grade hand tools: combination spanners, claw hammers, adjustable wrenches, plier sets, cutting discs, drill bits, and power tool kits.",
+    "iconName": "Hammer",
+    "image": "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80",
+    "popularBrands": ["Stanley", "Bosch", "Black & Decker", "Taparia"],
+    "featuredOrder": 12
+  },
+  {
+    "id": "safety-equipment",
+    "slug": "safety-protective-equipment",
+    "name": "Safety & Protective Equipment",
+    "shortDescription": "Safety gloves, goggles, masks, helmets, and other personal protective equipment.",
+    "detailedDescription": "Site-approved personal protective equipment including hard hats, safety gloves, protective eyewear, dust masks, safety footwear, and high-visibility vests.",
+    "iconName": "HardHat",
+    "image": "https://images.unsplash.com/photo-1581093806997-124204d9fa9d?auto=format&fit=crop&w=800&q=80",
+    "popularBrands": ["3M", "Karam", "Mallcom", "Vaultex"],
+    "featuredOrder": 13
+  },
+  {
+    "id": "agricultural-watering",
+    "slug": "agricultural-watering-supplies",
+    "name": "Agricultural & Watering Supplies",
+    "shortDescription": "Hose pipes, spray nozzles, garden connectors, and agricultural watering accessories.",
+    "detailedDescription": "Reinforced garden and agricultural hose pipes, adjustable spray nozzles, quick-connect fittings, drip irrigation accessories, and sprinkler systems for farm and garden use.",
+    "iconName": "Sprout",
+    "image": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=800&q=80",
+    "popularBrands": ["Jain Irrigation", "Netafim", "Supreme", "Finolex"],
+    "featuredOrder": 14
+  },
+  {
+    "id": "adhesives-sealants",
+    "slug": "adhesives-sealants-household-utility",
+    "name": "Adhesives, Sealants & Utility Products",
+    "shortDescription": "Fevicol wood glues, silicone sealants, epoxy putties, M-Seal, and Teflon tapes.",
+    "detailedDescription": "Specialty bonding agents for carpentry, sanitary gap filling, instant leakage repairs, thread sealing, and heavy-duty structural fixatives.",
+    "iconName": "Sparkles",
+    "image": "https://images.unsplash.com/photo-1616401784845-180882ba9ba8?auto=format&fit=crop&w=800&q=80",
+    "popularBrands": ["Fevicol", "M-Seal", "Araldite", "Pidilite"],
+    "featuredOrder": 15
+  }
+]

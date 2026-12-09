@@ -4,16 +4,24 @@
   "tamilTagline": "வீடு, கடை, அலுவலகம் உள்ளிட்ட அனைத்து தேவைகளுக்கும் தரமான பொருட்கள்.",
   "description": "Your trusted retail and wholesale supplier of premier hardware, sanitaryware, plumbing lines, electricals, paints, and building materials in Tamil Nadu.",
   "address": {
-    "street": "Main Road, Near Town Bus Stand",
-    "landmark": "Opposite Agricultural Co-op Bank",
-    "city": "Dindigul",
-    "district": "Dindigul District",
+    "street": "Main Road, Kuthalam",
+    "landmark": "Near Bus Stand, Mayiladuthurai Main Road",
+    "city": "Kuthalam",
+    "district": "Mayiladuthurai District",
     "state": "Tamil Nadu",
-    "pincode": "624001",
+    "pincode": "609801",
     "country": "India"
   },
-  "phone": "+91 63816 44177",
-  "whatsapp": "6381644177",
+  "serviceAreas": [
+    "Mayiladuthurai",
+    "Kuthalam",
+    "Kumbakonam",
+    "Thanjavur (Tanjore)",
+    "Nagapattinam",
+    "Cauvery Delta Region"
+  ],
+  "phone": "+91 82486 12515",
+  "whatsapp": "8248612515",
   "email": "contact@greenhardwares.com",
   "businessHours": [
     {
@@ -28,7 +36,7 @@
   "socialLinks": [
     {
       "platform": "WhatsApp",
-      "url": "https://wa.me/916381644177"
+      "url": "https://wa.me/918248612515"
     },
     {
       "platform": "Google Maps",
@@ -36,20 +44,43 @@
     }
   ],
   "seo": {
-    "siteTitle": "Green Hardwares | Building Materials, Plumbing, Electrical & Paints Store in Tamil Nadu",
-    "siteDescription": "Green Hardwares provides genuine plumbing pipes, electrical fixtures, Asian Paints, Vectus water tanks, pumps, PVC doors, and construction materials across Tamil Nadu.",
+    "siteTitle": "Green Hardwares | Hardware Store in Kuthalam, Mayiladuthurai & Cauvery Delta",
+    "siteDescription": "Green Hardwares is a trusted hardware, paints, plumbing, electrical & building materials store in Kuthalam, Mayiladuthurai. Dealers of Asian Paints, Finolex, Vectus, Havells, Crompton & Sintex. Wholesale & retail with site delivery across Mayiladuthurai, Kuthalam, Kumbakonam, Thanjavur & Nagapattinam.",
     "keywords": [
       "Green Hardwares",
-      "Hardware store Tamil Nadu",
-      "Plumbing pipes Tamil Nadu",
-      "Vectus water tanks",
-      "Finolex pipes",
-      "Asian Paints dealer",
-      "Building materials store",
-      "Electrical supplies",
-      "PVC doors fittings"
+      "Green Hardwares mayiladuthurai",
+      "Green Hardwares kuthalam",
+      "green hardwares in mayiladuthurai",
+      "green hardwares in kuthalam",
+      "hardwares in mayiladuthurai",
+      "hardwares in kuthalam",
+      "hardware in kuthalam",
+      "hardware in mayiladuthurai",
+      "hardware store mayiladuthurai",
+      "hardware shop kuthalam",
+      "hardware store kuthalam",
+      "building materials mayiladuthurai",
+      "building materials kuthalam",
+      "plumbing pipes mayiladuthurai",
+      "plumbing materials kuthalam",
+      "electrical supplies kuthalam",
+      "electrical shops mayiladuthurai",
+      "Asian Paints dealer mayiladuthurai",
+      "Asian Paints shop kuthalam",
+      "Vectus water tanks mayiladuthurai",
+      "Vectus water tanks kumbakonam",
+      "Finolex pipes mayiladuthurai",
+      "Finolex dealer kuthalam",
+      "hardware near me mayiladuthurai",
+      "hardware shop near kuthalam bus stand",
+      "hardwares in thanjavur",
+      "hardwares in kumbakonam",
+      "hardwares in nagapattinam",
+      "building materials tanjore",
+      "hardware store delta district tamil nadu",
+      "Cauvery Delta hardware store"
     ],
-    "productionDomain": "https://greenhardwares.com"
+    "productionDomain": "https://green-hardwares.vercel.app"
   },
   "brandColors": {
     "forestGreen": "#123D2A",

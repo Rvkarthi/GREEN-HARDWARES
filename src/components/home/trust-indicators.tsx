@@ -28,6 +28,7 @@ export function TrustIndicators() {
   return (
     <section className="bg-[#0B2419] text-[#F5F1E7] py-10 border-y border-[#123D2A]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="sr-only">Why Customers Choose Green Hardwares</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {highlights.map((item, idx) => (
             <div

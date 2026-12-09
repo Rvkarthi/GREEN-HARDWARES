@@ -5,11 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Search,
-  ShoppingBag,
   MessageSquare,
   Menu,
   X,
-  ArrowUpRight,
   Home,
   Grid2X2,
   Package,
@@ -17,17 +15,20 @@ import {
   Info,
   Phone,
   ShoppingCart,
+  MapPin,
 } from "lucide-react";
 import { useCart } from "@/context/cart-context";
 import { cleanPhoneForWhatsApp } from "@/lib/utils";
 import { getCompanyConfig, defaultCompany } from "@/lib/data-provider";
 import { CompanyConfig } from "@/types";
 import { SearchModal } from "@/components/layout/search-modal";
+import { BottomNav } from "@/components/layout/bottom-nav";
 
 const navLinks = [
   { name: "Home", href: "/" },
   { name: "Categories", href: "/#categories" },
   { name: "Products", href: "/products" },
+  { name: "Areas Served", href: "/#areas-served" },
   { name: "Brands", href: "/#brands" },
   { name: "About Us", href: "/#about" },
   { name: "Contact", href: "/#contact" },
@@ -37,6 +38,7 @@ const mobileNavLinks = [
   { name: "Home", href: "/", icon: Home },
   { name: "Categories", href: "/#categories", icon: Grid2X2 },
   { name: "Products", href: "/products", icon: Package },
+  { name: "Areas Served", href: "/#areas-served", icon: MapPin },
   { name: "Brands", href: "/#brands", icon: Tag },
   { name: "About Us", href: "/#about", icon: Info },
   { name: "Contact", href: "/#contact", icon: Phone },
@@ -106,7 +108,7 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+        className={`relative z-40 transition-all duration-300 ${
           isScrolled
             ? "bg-[#0B2419]/95 backdrop-blur-md shadow-lg border-b border-[#123D2A]/80 py-3"
             : "bg-[#0B2419] py-4 border-b border-white/10"
@@ -197,7 +199,7 @@ export function Navbar() {
                 aria-label="Open shopping cart"
                 title="View cart items"
               >
-                <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
+                <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5" />
                 {isMounted && totalItemCount > 0 && (
                   <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-[20px] px-1 bg-[#D5F36A] text-[#0B2419] font-bold text-[11px] rounded-full flex items-center justify-center shadow-md">
                     {totalItemCount}
@@ -235,7 +237,7 @@ export function Navbar() {
 
         {/* Mobile Dropdown Menu */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden bg-[#0B2419] border-t border-white/10 px-4 pt-4 pb-6 space-y-3">
+          <div className="lg:hidden absolute top-full left-0 right-0 bg-[#0B2419] border-t border-white/10 px-4 pt-4 pb-6 space-y-3">
             <nav className="space-y-1" aria-label="Mobile navigation">
               {mobileNavLinks.map((link) => {
                 const isActive = activeItem === link.name;
@@ -294,18 +296,13 @@ export function Navbar() {
                 <MessageSquare className="w-4 h-4 fill-[#0B2419]" />
                 <span>WhatsApp ({company.phone})</span>
               </a>
-
-              <Link
-                href="/admin"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="block text-center text-xs text-[#F5F1E7]/60 hover:text-[#F5F1E7] py-2"
-              >
-                Admin Store Panel Demo <ArrowUpRight className="inline w-3 h-3 ml-0.5" />
-              </Link>
             </div>
           </div>
         )}
       </header>
+
+      {/* Global Mobile Bottom Navigation */}
+      <BottomNav />
 
       {/* Global Search Dialog Modal */}
       <SearchModal
@@ -313,5 +310,6 @@ export function Navbar() {
         onClose={() => setIsSearchOpen(false)}
       />
     </>
+
   );
 }

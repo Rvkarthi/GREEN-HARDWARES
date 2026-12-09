@@ -1,0 +1,10 @@
+/**
+ * style.css — Green Hardwares Master Stylesheet
+ * Imports all modular CSS partials.
+ */
+
+@import "./variables.css";
+@import "./base.css";
+@import "./components.css";
+@import "./pages.css";
+@import "./admin.css";

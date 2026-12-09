@@ -1,6 +1,4 @@
-"use client";
-
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { Navbar } from "@/components/layout/navbar";
 import { ScrollExpansionHero } from "@/components/ui/scroll-expansion-hero";
 import { TrustIndicators } from "@/components/home/trust-indicators";
@@ -10,6 +8,7 @@ import { BrandsSection } from "@/components/home/brands-section";
 import { WhyChooseUs } from "@/components/home/why-choose-us";
 import { BuildingMaterialsBanner } from "@/components/home/building-materials-banner";
 import { StoreIntroduction } from "@/components/home/store-introduction";
+import { LocalSeoAreas } from "@/components/home/local-seo-areas";
 import { ContactSection } from "@/components/home/contact-section";
 import { WhatsAppCtaBanner } from "@/components/home/whatsapp-cta-banner";
 import { Footer } from "@/components/layout/footer";
@@ -18,29 +17,16 @@ import {
   getCompanyConfig,
   getCategories,
   getProducts,
-  defaultCompany,
-  defaultCategories,
-  defaultProducts,
 } from "@/lib/data-provider";
 
 export default function HomePage() {
-  const [company, setCompany] = useState(defaultCompany);
-  const [categories, setCategories] = useState(defaultCategories);
-  const [products, setProducts] = useState(defaultProducts);
-
-  useEffect(() => {
-    const handleUpdate = () => {
-      setCompany(getCompanyConfig());
-      setCategories(getCategories());
-      setProducts(getProducts());
-    };
-    window.addEventListener("gh-data-updated", handleUpdate);
-    return () => window.removeEventListener("gh-data-updated", handleUpdate);
-  }, []);
+  const company = getCompanyConfig();
+  const categories = getCategories();
+  const products = getProducts();
 
   return (
-    <div className="min-h-screen bg-[#F5F1E7] text-[#0B2419]">
-      {/* Sticky Header Navigation */}
+    <div className="min-h-screen bg-[#F5F1E7] text-[#0B2419] pb-20 lg:pb-0">
+      {/* Header Navigation */}
       <Navbar />
 
       <main>
@@ -60,8 +46,7 @@ export default function HomePage() {
           ]}
         />
 
-        {/* 2. Trust Indicators */}
-        <TrustIndicators />
+        {/* 2. Trust Indicators removed per request */}
 
         {/* 3. Shop by Category */}
         <CategorySection categories={categories} />
@@ -80,6 +65,9 @@ export default function HomePage() {
 
         {/* 8. Store Introduction */}
         <StoreIntroduction />
+
+        {/* 8.5 Local SEO: Areas Served across Cauvery Delta */}
+        <LocalSeoAreas whatsappNumber={company.whatsapp} />
 
         {/* 9. Contact / Location Section */}
         <ContactSection />

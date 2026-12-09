@@ -12,6 +12,7 @@ export interface CompanyConfig {
     pincode: string;
     country: string;
   };
+  serviceAreas?: string[];
   phone: string;
   whatsapp: string;
   email: string;

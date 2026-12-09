@@ -1,19 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import companyData from "@/data/company.json";
 import { CartProvider } from "@/context/cart-context";
 import { StoreJsonLd } from "@/components/seo/json-ld";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const viewport: Viewport = {
   themeColor: "#123D2A",
@@ -58,6 +47,9 @@ export const metadata: Metadata = {
     description: companyData.seo.siteDescription,
     images: ["https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80"],
   },
+  verification: {
+    google: "google3f4c1c9c08ed38fe",
+  },
   alternates: {
     canonical: companyData.seo.productionDomain,
   },
@@ -83,7 +75,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} scroll-smooth antialiased`}
+      className="scroll-smooth antialiased"
     >
       <head>
         <StoreJsonLd />

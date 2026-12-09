@@ -1,20 +1,10 @@
-"use client";
-
-import React, { useState, useEffect } from "react";
-import Image from "next/image";
+import React from "react";
 import { Store, MapPin, CheckCircle } from "lucide-react";
-import { getCompanyConfig, defaultCompany } from "@/lib/data-provider";
-import { CompanyConfig } from "@/types";
+import { getCompanyConfig } from "@/lib/data-provider";
+import { LazyImage } from "@/components/ui/lazy-image";
 
 export function StoreIntroduction() {
-  const [company, setCompany] = useState<CompanyConfig>(defaultCompany);
-
-  useEffect(() => {
-    setCompany(getCompanyConfig());
-    const handleUpdate = () => setCompany(getCompanyConfig());
-    window.addEventListener("gh-data-updated", handleUpdate);
-    return () => window.removeEventListener("gh-data-updated", handleUpdate);
-  }, []);
+  const company = getCompanyConfig();
 
   const milestones = [
     "Authorized supplier of Vectus polymer water tanks and overhead reservoirs.",
@@ -30,11 +20,12 @@ export function StoreIntroduction() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Store Visual Showcase */}
           <div className="relative rounded-3xl overflow-hidden border border-[#E3DDD0] shadow-xl h-[420px] bg-white">
-            <Image
+            <LazyImage
               src="https://images.unsplash.com/photo-1581783342308-f792dbdd27c5?auto=format&fit=crop&w=1200&q=80"
               alt="Inside Green Hardwares Store"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
+              quality={70}
               className="object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0B2419]/90 via-[#0B2419]/30 to-transparent" />
@@ -64,11 +55,11 @@ export function StoreIntroduction() {
               Rooted in Service, Built on Genuine Quality
             </h2>
 
-            <p className="text-sm sm:text-base text-[#66736A] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#5F6C63] leading-relaxed">
               Green Hardwares was founded with a straightforward mission: to give customers in Tamil Nadu direct access to verified, original hardware materials at fair prices, without compromise.
             </p>
 
-            <p className="text-sm sm:text-base text-[#66736A] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#5F6C63] leading-relaxed">
               We understand that plumbing buried inside a concrete wall or wiring pulled through a ceiling slab cannot fail. That is why every brand on our shelves is chosen for certified durability, performance, and long-term reliability.
             </p>
 

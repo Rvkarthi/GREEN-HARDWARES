@@ -1,0 +1,675 @@
+/**
+ * admin.css — Green Hardwares Admin Portal (Demo)
+ * Authentication modal, management dashboard, tables, product modal, settings, and toast.
+ */
+
+/* ==========================================================================
+   1. ADMIN LOGIN
+   ========================================================================== */
+
+.admin-login-bg {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background-color: var(--color-forest-dark);
+}
+
+.admin-login-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--color-cream-card);
+  border-radius: var(--radius-2xl);
+  padding: 2.5rem 2rem;
+  box-shadow: var(--shadow-2xl);
+  border: 1px solid var(--color-border);
+}
+
+.admin-login-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.admin-login-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-xl);
+  background-color: var(--color-forest);
+  color: var(--color-lime);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+}
+
+.admin-login-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-forest-dark);
+}
+
+.admin-login-sub {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  margin-top: 0.25rem;
+}
+
+.admin-demo-notice {
+  background-color: #FEF3C7;
+  border: 1px solid #FDE68A;
+  border-radius: var(--radius-lg);
+  padding: 0.875rem 1rem;
+  font-size: 0.75rem;
+  color: #92400E;
+  margin-bottom: 1.5rem;
+  line-height: 1.4;
+}
+
+.admin-demo-notice-title {
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-bottom: 0.25rem;
+}
+
+.admin-demo-creds {
+  margin-top: 0.375rem;
+  font-weight: 700;
+}
+
+.code-chip {
+  background-color: rgba(0, 0, 0, 0.08);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+}
+
+.admin-auth-error {
+  background-color: var(--color-danger-bg);
+  border: 1px solid var(--color-danger-border);
+  color: var(--color-danger-text);
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--radius-md);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.admin-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.form-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-forest-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-cream-light);
+  font-size: 0.875rem;
+  color: var(--color-forest-dark);
+  outline: none;
+  transition: border-color var(--duration-fast);
+}
+
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--color-forest);
+  background-color: #FFFFFF;
+}
+
+.admin-login-back {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+.admin-back-link {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.admin-back-link:hover {
+  color: var(--color-forest-dark);
+}
+
+/* ==========================================================================
+   2. ADMIN DASHBOARD LAYOUT
+   ========================================================================== */
+
+.admin-layout {
+  min-height: 100vh;
+  background-color: var(--color-cream);
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-header {
+  height: 64px;
+  background-color: var(--color-forest-dark);
+  color: var(--color-cream);
+  border-bottom: 1px solid rgba(245, 241, 231, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.admin-header-left {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.admin-back-storefront {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: rgba(245, 241, 231, 0.7);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-md);
+  background-color: rgba(245, 241, 231, 0.08);
+}
+
+.admin-back-storefront:hover {
+  color: var(--color-lime);
+  background-color: rgba(245, 241, 231, 0.16);
+}
+
+.admin-header-title {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.admin-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.admin-badge-insecure {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background-color: rgba(220, 38, 38, 0.2);
+  color: #F87171;
+  border: 1px solid rgba(220, 38, 38, 0.4);
+}
+
+.admin-signout-btn {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: rgba(245, 241, 231, 0.8);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(245, 241, 231, 0.2);
+}
+
+.admin-signout-btn:hover {
+  background-color: rgba(245, 241, 231, 0.1);
+  color: var(--color-lime);
+}
+
+/* Nav Tabs */
+.admin-nav-tabs {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 1.5rem;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.admin-tab-btn {
+  padding: 1rem 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  border-bottom: 2px solid transparent;
+  transition: all var(--duration-fast);
+}
+
+.admin-tab-btn:hover {
+  color: var(--color-forest-dark);
+}
+
+.admin-tab-btn--active {
+  color: var(--color-forest);
+  border-bottom-color: var(--color-forest);
+  font-weight: 800;
+}
+
+/* Main Area */
+.admin-main {
+  flex: 1;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.admin-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   3. PRODUCTS TAB
+   ========================================================================== */
+
+.admin-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .admin-toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.admin-search-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+}
+
+.admin-search-input {
+  width: 100%;
+  padding: 0.5rem 0.875rem 0.5rem 2.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background-color: #FFFFFF;
+  font-size: 0.8125rem;
+}
+
+.admin-search-icon {
+  position: absolute;
+  top: 50%;
+  left: 0.75rem;
+  transform: translateY(-50%);
+  color: var(--color-muted);
+  pointer-events: none;
+}
+
+.admin-table-wrap {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  overflow-x: auto;
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  text-align: left;
+}
+
+.admin-table th {
+  padding: 0.875rem 1rem;
+  background-color: var(--color-cream-light);
+  color: var(--color-forest-dark);
+  font-weight: 700;
+  border-bottom: 1px solid var(--color-border);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.6875rem;
+}
+
+.admin-table td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid var(--color-cream);
+  color: var(--color-forest-dark);
+  vertical-align: middle;
+}
+
+.admin-table tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-table tr:hover td {
+  background-color: var(--color-cream-light);
+}
+
+.admin-td-product {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.admin-prod-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  object-fit: contain;
+  background-color: #FFFFFF;
+  padding: 2px;
+}
+
+.admin-prod-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-prod-name {
+  font-weight: 700;
+  color: var(--color-forest-dark);
+}
+
+.admin-prod-brand {
+  font-size: 0.6875rem;
+  color: var(--color-muted);
+}
+
+.badge-featured {
+  display: inline-flex;
+  padding: 0.15rem 0.4rem;
+  border-radius: var(--radius-sm);
+  background-color: rgba(213, 243, 106, 0.3);
+  color: var(--color-forest-dark);
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.admin-actions-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.admin-action-btn {
+  padding: 0.35rem 0.6rem;
+  border-radius: var(--radius-md);
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-cream-light);
+  transition: all var(--duration-fast);
+}
+
+.admin-action-btn:hover {
+  background-color: var(--color-forest);
+  color: var(--color-lime);
+  border-color: var(--color-forest);
+}
+
+.admin-action-btn--delete {
+  color: var(--color-danger);
+}
+
+.admin-action-btn--delete:hover {
+  background-color: var(--color-danger);
+  color: #FFFFFF;
+  border-color: var(--color-danger);
+}
+
+/* ==========================================================================
+   4. PRODUCT MODAL & DELETE MODAL
+   ========================================================================== */
+
+.admin-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(8, 27, 19, 0.75);
+  backdrop-filter: blur(4px);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.admin-modal-panel {
+  width: 100%;
+  max-width: 640px;
+  background-color: #FFFFFF;
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-2xl);
+  overflow: hidden;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-modal-header {
+  padding: 1.25rem 1.5rem;
+  background-color: var(--color-cream-light);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-modal-title {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--color-forest-dark);
+}
+
+.admin-modal-form {
+  padding: 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .form-grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.form-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-forest-dark);
+  cursor: pointer;
+}
+
+.admin-modal-footer {
+  padding: 1rem 1.5rem;
+  background-color: var(--color-cream-light);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+/* Delete Confirm Modal */
+.admin-confirm-panel {
+  width: 100%;
+  max-width: 420px;
+  background-color: #FFFFFF;
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--color-border);
+  padding: 2rem;
+  text-align: center;
+  box-shadow: var(--shadow-2xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.admin-confirm-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-confirm-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-forest-dark);
+}
+
+.admin-confirm-text {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+.admin-confirm-actions {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.btn-danger {
+  flex: 1;
+  padding: 0.625rem 1rem;
+  border-radius: var(--radius-lg);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  background-color: var(--color-danger);
+  color: #FFFFFF;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-danger:hover {
+  background-color: var(--color-danger-hover);
+}
+
+/* ==========================================================================
+   5. SETTINGS, BACKUP & RESET TABS
+   ========================================================================== */
+
+.admin-settings-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-settings-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .admin-settings-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.form-group-full {
+  grid-column: 1 / -1;
+}
+
+.admin-backup-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .admin-backup-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.admin-backup-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-backup-title {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--color-forest-dark);
+}
+
+.admin-backup-desc {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  line-height: 1.5;
+  flex: 1;
+}
+
+/* Toast */
+.admin-toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  padding: 0.875rem 1.25rem;
+  border-radius: var(--radius-lg);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  background-color: var(--color-forest);
+  box-shadow: var(--shadow-xl);
+  z-index: 100;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all var(--duration-fast);
+  pointer-events: none;
+}
+
+.admin-toast--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.admin-toast--success {
+  background-color: #059669;
+}
+
+.admin-toast--error {
+  background-color: var(--color-danger);
+}

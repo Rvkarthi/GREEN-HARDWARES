@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Wrench, ArrowLeft, ShoppingBag } from "lucide-react";
+import { Wrench, ArrowLeft, ShoppingCart } from "lucide-react";
 
 export default function NotFound() {
   return (
@@ -17,7 +17,7 @@ export default function NotFound() {
           <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B2419] tracking-tight">
             Material or Page Not Found
           </h1>
-          <p className="text-xs sm:text-sm text-[#66736A] leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#5F6C63] leading-relaxed">
             The page or product catalogue item you are looking for may have moved or is temporarily unavailable.
           </p>
         </div>
@@ -35,7 +35,7 @@ export default function NotFound() {
             href="/products"
             className="w-full sm:w-auto px-5 py-2.5 bg-[#FAF8F4] hover:bg-[#E3DDD0] text-[#0B2419] font-semibold text-xs sm:text-sm rounded-xl border border-[#E3DDD0] transition flex items-center justify-center gap-2"
           >
-            <ShoppingBag className="w-4 h-4 text-[#123D2A]" />
+            <ShoppingCart className="w-4 h-4 text-[#123D2A]" />
             <span>Browse Catalogue</span>
           </Link>
         </div>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hardware &amp; Building Materials Catalogue | Green Hardwares Tamil Nadu</title>
+  <meta name="description" content="Explore our full catalogue of authentic PVC doors, plumbing lines, electrical switches, Asian Paints, Vectus water tanks, pumps, and construction supplies.">
+  <meta name="keywords" content="Green Hardwares catalogue, plumbing materials, paints, electrical fixtures, Vectus water tanks, PVC fittings, building supplies Tamil Nadu">
+  <meta name="author" content="Green Hardwares">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hardware &amp; Building Materials Catalogue | Green Hardwares">
+  <meta property="og:description" content="Browse authentic hardware, sanitaryware, plumbing, electrical fixtures, and paints in Tamil Nadu.">
+  <meta property="og:site_name" content="Green Hardwares">
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Header / Navigation Root -->
+  <div id="navbar-root"></div>
+
+  <!-- Catalogue Page Main Content -->
+  <main class="catalogue-page" id="main-content">
+    <div class="container" id="catalogue-root">
+      <!-- Injected by js/products.js -->
+    </div>
+  </main>
+
+  <!-- Footer Root -->
+  <div id="footer-content"></div>
+
+  <!-- Cart Drawer Root -->
+  <div id="cart-drawer-root"></div>
+
+  <!-- Vanilla JavaScript Orchestration -->
+  <script type="module">
+    import { initProductsPage } from "./js/products.js";
+    initProductsPage().catch(err => {
+      console.error("Failed to initialize Green Hardwares catalogue:", err);
+    });
+  </script>
+</body>
+</html>

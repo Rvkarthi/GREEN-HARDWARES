@@ -25,7 +25,7 @@ A modern, responsive, and SEO-optimized web application built for **Green Hardwa
 * **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
 * **Animations:** [Framer Motion](https://www.framer.com/motion/) (Scroll-driven transforms, modal transitions, and interactive micro-animations)
 * **Iconography:** [Lucide React](https://lucide.dev/)
-* **Data Layer:** Typed JSON configuration (`company.json`, `categories.json`, `products.json`) with unified browser `localStorage` synchronization for admin modifications.
+* **Data Layer:** Typed JSON configuration (`company.json`, `categories.json`, `products.json`) is the single source of truth — edit those files directly (no admin panel or `localStorage` override).
 
 ---
 
@@ -93,13 +93,11 @@ npm start
 * **WhatsApp Order Generator:** Formats an itemized message with product names, brands, units, quantities, prices, customer name, and optional delivery notes.
 * Opens `https://wa.me/{phone}?text={encoded}` with country code validation (configured to `916381644177` by default).
 
-### E. Store Administration Portal (`/admin`)
-* Access the demo dashboard via `/admin`.
-* **Demo Sign In:** Username `admin` | Password `admin` (clearly disclosed as client-side demo authentication).
-* **Product Management:** Add new materials, edit descriptions, adjust prices, set units, toggle homepage featured status, or delete items.
-* **Store Contact Form:** Update WhatsApp phone numbers, store address, and opening hours.
-* **Backup & JSON Import/Export:** Download complete store configurations as JSON or import JSON files with immediate validation.
-* **Factory Reset:** Revert all browser changes back to the default JSON dataset in one click.
+### E. Editing Store Data (JSON Files)
+* All store content is stored in `src/data/` and edited directly — there is no admin dashboard.
+* `company.json` holds contact details, address, business hours, and SEO settings.
+* `categories.json` and `products.json` hold the catalogue taxonomy and inventory.
+* Changes are applied when the app reloads; no browser storage overrides are involved.
 
 ---
 
@@ -124,7 +122,7 @@ All public site content is driven by JSON files in `src/data/`:
 
 ### Built-in SEO Implementations:
 * **Dynamic Sitemap:** `src/app/sitemap.ts` generates `/sitemap.xml` linking the homepage, catalogue, and category URLs with update frequencies.
-* **Robots Configuration:** `src/app/robots.ts` produces `/robots.txt` allowing search crawlers while blocking `/admin`.
+* **Robots Configuration:** `src/app/robots.ts` produces `/robots.txt` allowing search crawlers.
 * **JSON-LD Structured Data:** Embedded `HardwareStore` schema in `src/components/seo/json-ld.tsx` with business hours, GPS coordinates, telephone, and product catalog offers.
 * **OpenGraph & Twitter Cards:** Configured in `src/app/layout.tsx`.
 
@@ -148,8 +146,8 @@ All public site content is driven by JSON files in `src/data/`:
 
 | Feature | Current Demo Implementation | Future Backend Implementation |
 | :--- | :--- | :--- |
-| **Product Storage** | Seeded from `src/data/products.json`, overrides stored in browser `localStorage`. | PostgreSQL / Supabase / MongoDB database with Prisma ORM. |
-| **Admin Authentication** | Client-side demo gate (`admin` / `admin`). | NextAuth.js / Clerk / Supabase Auth with JWT and bcrypt session cookies. |
+| **Product Storage** | Defined in `src/data/products.json` (edited directly, no browser overrides). | PostgreSQL / Supabase / MongoDB database with Prisma ORM. |
+| **Admin Authentication** | Not included — data is managed directly in the JSON files. | NextAuth.js / Clerk / Supabase Auth with JWT and bcrypt session cookies. |
 | **Ordering** | Formats structured itemized message and opens WhatsApp for counter staff confirmation. | Relational orders database, payment gateway (Razorpay / UPI), and automated WhatsApp Business Cloud API webhooks. |
 | **Image Uploads** | Hosted CDN URLs (Unsplash / custom public URLs). | Cloudinary, AWS S3, or Supabase Storage with signed upload URLs. |
 

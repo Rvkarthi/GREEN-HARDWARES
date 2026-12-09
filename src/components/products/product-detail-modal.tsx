@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { X, Check, ShoppingBag, MessageSquare, Plus, Minus, ShieldCheck, Tag, Info } from "lucide-react";
+import { X, Check, ShoppingCart, MessageSquare, Plus, Minus, Tag, Info } from "lucide-react";
 import { Product } from "@/types";
 import { formatINR, cleanPhoneForWhatsApp } from "@/lib/utils";
 import { useCart } from "@/context/cart-context";
@@ -88,7 +88,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
             {/* Product Details Section */}
             <div className="p-6 flex flex-col justify-between space-y-5">
               <div className="space-y-3">
-                <div className="flex items-center gap-2 text-xs text-[#66736A]">
+                <div className="flex items-center gap-2 text-xs text-[#5F6C63]">
                   <Tag className="w-3.5 h-3.5 text-[#123D2A]" />
                   <span className="capitalize">{product.categoryId.replace("-", " ")}</span>
                   <span>·</span>
@@ -106,7 +106,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                       <span className="text-2xl font-extrabold text-[#123D2A]">
                         {formatINR(product.price)}
                       </span>
-                      <span className="text-xs text-[#66736A]">/ {product.unit}</span>
+                      <span className="text-xs text-[#5F6C63]">/ {product.unit}</span>
                     </>
                   ) : (
                     <span className="text-lg font-bold text-[#123D2A] italic">
@@ -115,7 +115,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                   )}
                 </div>
 
-                <p className="text-xs sm:text-sm text-[#66736A] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#5F6C63] leading-relaxed">
                   {product.description}
                 </p>
 
@@ -145,7 +145,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                     <div className="grid grid-cols-2 gap-x-2 gap-y-1 bg-white p-3 rounded-lg border border-[#E3DDD0] text-xs">
                       {Object.entries(product.specifications).map(([key, value]) => (
                         <div key={key}>
-                          <span className="text-[#66736A] block text-[10px] uppercase font-semibold">
+                          <span className="text-[#5F6C63] block text-[10px] uppercase font-semibold">
                             {key}
                           </span>
                           <span className="text-[#0B2419] font-medium">{value}</span>
@@ -192,7 +192,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                       </>
                     ) : (
                       <>
-                        <ShoppingBag className="w-4 h-4 text-[#D5F36A]" />
+                        <ShoppingCart className="w-4 h-4 text-[#D5F36A]" />
                         <span>Add to Cart</span>
                       </>
                     )}
@@ -209,7 +209,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                 </button>
 
                 {/* Demo Notice */}
-                <div className="flex items-center gap-1.5 text-[10px] text-[#66736A] justify-center pt-1">
+                <div className="flex items-center gap-1.5 text-[10px] text-[#5F6C63] justify-center pt-1">
                   <Info className="w-3 h-3 text-[#123D2A]" />
                   <span>Representative demo catalogue item. Confirm actual stock via WhatsApp.</span>
                 </div>

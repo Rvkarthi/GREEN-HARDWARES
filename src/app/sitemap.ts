@@ -30,5 +30,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
+  // Local SEO Geo-targeted landing routes
+  const localTowns = [
+    "areas-served",
+    "mayiladuthurai",
+    "kuthalam",
+    "kumbakonam",
+    "tanjore",
+    "nagapattinam",
+  ];
+  localTowns.forEach((t) => {
+    routes.push({
+      url: `${domain}/#${t}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.85,
+    });
+  });
+
   return routes;
 }

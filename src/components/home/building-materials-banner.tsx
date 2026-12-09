@@ -1,20 +1,10 @@
-"use client";
-
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { HardHat, MessageSquare, ArrowRight } from "lucide-react";
 import { cleanPhoneForWhatsApp } from "@/lib/utils";
-import { getCompanyConfig, defaultCompany } from "@/lib/data-provider";
-import { CompanyConfig } from "@/types";
+import { getCompanyConfig } from "@/lib/data-provider";
 
 export function BuildingMaterialsBanner() {
-  const [company, setCompany] = useState<CompanyConfig>(defaultCompany);
-
-  useEffect(() => {
-    setCompany(getCompanyConfig());
-    const handleUpdate = () => setCompany(getCompanyConfig());
-    window.addEventListener("gh-data-updated", handleUpdate);
-    return () => window.removeEventListener("gh-data-updated", handleUpdate);
-  }, []);
+  const company = getCompanyConfig();
 
   const phone = cleanPhoneForWhatsApp(company.whatsapp);
   const whatsAppContractorUrl = `https://wa.me/${phone}?text=${encodeURIComponent(

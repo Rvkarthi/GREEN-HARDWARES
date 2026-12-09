@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Store Administration (Demo) | Green Hardwares</title>
+  <!-- Explicitly exclude admin demo page from search engines -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-body">
+  <!-- Loading Placeholder while script loads -->
+  <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; background-color: #0B2419; color: #D5F36A; font-family: sans-serif; font-weight: 700;">
+    Loading Green Hardwares Admin Portal...
+  </div>
+
+  <!-- Vanilla JavaScript Admin Module -->
+  <script type="module">
+    import { initAdminPage } from "./js/admin.js";
+    initAdminPage().catch(err => {
+      console.error("Failed to initialize Green Hardwares admin portal:", err);
+    });
+  </script>
+</body>
+</html>

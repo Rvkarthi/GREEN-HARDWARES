@@ -1,27 +1,12 @@
-"use client";
-
-import React, { useState, useEffect } from "react";
+import React from "react";
 import Link from "next/link";
-import { MapPin, Phone, MessageSquare, Mail, Clock, ArrowUpRight } from "lucide-react";
-import { getCompanyConfig, getCategories, defaultCompany, defaultCategories } from "@/lib/data-provider";
+import { MapPin, Phone, MessageSquare, Mail, Clock } from "lucide-react";
+import { getCompanyConfig, getCategories } from "@/lib/data-provider";
 import { cleanPhoneForWhatsApp } from "@/lib/utils";
-import { CompanyConfig, ProductCategory } from "@/types";
 
 export function Footer() {
-  const [company, setCompany] = useState<CompanyConfig>(defaultCompany);
-  const [categories, setCategories] = useState<ProductCategory[]>(defaultCategories);
-
-  useEffect(() => {
-    setCompany(getCompanyConfig());
-    setCategories(getCategories());
-
-    const handleUpdate = () => {
-      setCompany(getCompanyConfig());
-      setCategories(getCategories());
-    };
-    window.addEventListener("gh-data-updated", handleUpdate);
-    return () => window.removeEventListener("gh-data-updated", handleUpdate);
-  }, []);
+  const company = getCompanyConfig();
+  const categories = getCategories();
 
   const whatsAppUrl = `https://wa.me/${cleanPhoneForWhatsApp(
     company.whatsapp
@@ -84,15 +69,15 @@ export function Footer() {
 
           {/* Product Categories (4 cols) */}
           <div className="lg:col-span-4 space-y-3">
-            <h4 className="font-bold text-xs uppercase tracking-widest text-[#D5F36A]">
+            <h3 className="font-bold text-xs uppercase tracking-widest text-[#D5F36A]">
               Material Categories
-            </h4>
+            </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-2 gap-y-1.5 text-xs text-[#F5F1E7]/70">
               {categories.map((c) => (
                 <Link
                   key={c.id}
                   href={`/products?category=${c.id}`}
-                  className="hover:text-[#D5F36A] transition-colors truncate"
+                  className="hover:text-[#D5F36A] transition-colors truncate py-1"
                 >
                   {c.name}
                 </Link>
@@ -102,9 +87,9 @@ export function Footer() {
 
           {/* Quick Links & Contact Details (4 cols) */}
           <div className="lg:col-span-4 space-y-4">
-            <h4 className="font-bold text-xs uppercase tracking-widest text-[#D5F36A]">
+            <h3 className="font-bold text-xs uppercase tracking-widest text-[#D5F36A]">
               Store & Counter Info
-            </h4>
+            </h3>
 
             <div className="space-y-2.5 text-xs text-[#F5F1E7]/80">
               <div className="flex items-start gap-2.5">
@@ -138,14 +123,18 @@ export function Footer() {
               </div>
             </div>
 
-            <div className="pt-2">
-              <Link
-                href="/admin"
-                className="text-xs text-[#F5F1E7]/50 hover:text-[#D5F36A] inline-flex items-center gap-1 transition"
-              >
-                <span>Store Management Portal (Demo)</span>
-                <ArrowUpRight className="w-3 h-3" />
-              </Link>
+            {/* Local SEO Delta Towns */}
+            <div className="pt-2 border-t border-white/10">
+              <span className="text-[10px] uppercase font-bold tracking-wider text-[#D5F36A] block mb-1">
+                Site Delivery Across Delta:
+              </span>
+              <p className="text-[11px] text-[#F5F1E7]/70 leading-relaxed">
+                <Link href="/#areas-served" className="hover:text-[#D5F36A] underline decoration-[#D5F36A]/40">Mayiladuthurai</Link> ·{" "}
+                <Link href="/#areas-served" className="hover:text-[#D5F36A] underline decoration-[#D5F36A]/40">Kuthalam</Link> ·{" "}
+                <Link href="/#areas-served" className="hover:text-[#D5F36A] underline decoration-[#D5F36A]/40">Kumbakonam</Link> ·{" "}
+                <Link href="/#areas-served" className="hover:text-[#D5F36A] underline decoration-[#D5F36A]/40">Tanjore (Thanjavur)</Link> ·{" "}
+                <Link href="/#areas-served" className="hover:text-[#D5F36A] underline decoration-[#D5F36A]/40">Nagapattinam</Link>
+              </p>
             </div>
           </div>
         </div>
@@ -161,8 +150,6 @@ export function Footer() {
             <Link href="/" className="hover:text-white transition">Home</Link>
             <span>·</span>
             <Link href="/products" className="hover:text-white transition">Products</Link>
-            <span>·</span>
-            <Link href="/admin" className="hover:text-white transition">Admin Panel</Link>
           </div>
         </div>
       </div>

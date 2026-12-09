@@ -69,19 +69,19 @@ export function SearchModal({ isOpen, onClose, onSelectProduct }: SearchModalPro
         <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-[#E3DDD0] text-left overflow-hidden z-10">
           {/* Search Input Bar */}
           <div className="relative flex items-center p-4 border-b border-[#E3DDD0] bg-[#FAF8F4]">
-            <Search className="w-5 h-5 text-[#66736A] ml-2 shrink-0" />
+            <Search className="w-5 h-5 text-[#5F6C63] ml-2 shrink-0" />
             <input
               type="text"
               placeholder="Search pipes, paints, switches, water tanks, brands..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               autoFocus
-              className="w-full bg-transparent px-4 py-2 text-sm sm:text-base text-[#0B2419] placeholder-[#66736A] focus:outline-none"
+              className="w-full bg-transparent px-4 py-2 text-sm sm:text-base text-[#0B2419] placeholder-[#5F6C63] focus:outline-none"
             />
             {query && (
               <button
                 onClick={() => setQuery("")}
-                className="p-1 text-[#66736A] hover:text-[#0B2419] mr-2"
+                className="p-1 text-[#5F6C63] hover:text-[#0B2419] mr-2"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -97,7 +97,7 @@ export function SearchModal({ isOpen, onClose, onSelectProduct }: SearchModalPro
           {/* Results Area */}
           <div className="max-h-[60vh] overflow-y-auto p-4 space-y-4">
             {!query.trim() ? (
-              <div className="py-8 text-center text-[#66736A] space-y-2">
+              <div className="py-8 text-center text-[#5F6C63] space-y-2">
                 <p className="text-sm">Search by product name, brand, or category.</p>
                 <div className="flex flex-wrap justify-center gap-2 pt-2">
                   {["Asian Paints", "Finolex", "Vectus", "Havells", "Crompton", "PVC Doors"].map(
@@ -114,7 +114,7 @@ export function SearchModal({ isOpen, onClose, onSelectProduct }: SearchModalPro
                 </div>
               </div>
             ) : filteredProducts.length === 0 && filteredCategories.length === 0 ? (
-              <div className="py-10 text-center text-[#66736A]">
+              <div className="py-10 text-center text-[#5F6C63]">
                 <p className="text-base font-medium text-[#0B2419]">No materials found for &ldquo;{query}&rdquo;</p>
                 <p className="text-xs mt-1">Try searching for broader keywords like &ldquo;pipes&rdquo; or &ldquo;switches&rdquo;.</p>
               </div>
@@ -139,11 +139,11 @@ export function SearchModal({ isOpen, onClose, onSelectProduct }: SearchModalPro
                             <div className="text-xs font-bold text-[#0B2419] group-hover:text-[#123D2A]">
                               {c.name}
                             </div>
-                            <div className="text-[11px] text-[#66736A] line-clamp-1">
+                            <div className="text-[11px] text-[#5F6C63] line-clamp-1">
                               {c.popularBrands.join(", ")}
                             </div>
                           </div>
-                          <ArrowRight className="w-4 h-4 text-[#66736A] group-hover:translate-x-1 group-hover:text-[#123D2A] transition-all" />
+                          <ArrowRight className="w-4 h-4 text-[#5F6C63] group-hover:translate-x-1 group-hover:text-[#123D2A] transition-all" />
                         </Link>
                       ))}
                     </div>
@@ -181,7 +181,7 @@ export function SearchModal({ isOpen, onClose, onSelectProduct }: SearchModalPro
                             <div className="text-xs sm:text-sm font-semibold text-[#0B2419] group-hover:text-[#123D2A] truncate">
                               {p.name}
                             </div>
-                            <div className="text-[11px] text-[#66736A]">
+                            <div className="text-[11px] text-[#5F6C63]">
                               <span className="font-medium text-[#123D2A]">{p.brand}</span> · {p.unit}
                             </div>
                           </div>
