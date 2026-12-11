@@ -117,9 +117,9 @@ export function ScrollExpansionHero({
         <div className="flex justify-center w-full">
           <h1 className="relative text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black tracking-[0.14em] sm:tracking-[0.18em] uppercase text-center">
             <span className="relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-[#F5F1E7] via-[#D5F36A] to-[#F5F1E7] bg-[length:250%_100%] animate-[shimmer_4s_linear_infinite] drop-shadow-[0_0_60px_rgba(213,243,106,0.22)]">
-              Green Hardwaresa
+              Green Hardwares
               <span className="absolute inset-0 bg-gradient-to-r from-transparent via-[#F5F1E7]/40 to-transparent bg-[length:50%_100%] animate-[shimmer_4s_linear_infinite] bg-clip-text text-transparent mix-blend-screen" aria-hidden="true">
-                Green Hardwaresa
+                Green Hardwares
               </span>
             </span>
           </h1>
