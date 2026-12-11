@@ -6,9 +6,12 @@
     "categoryId": "paints",
     "brand": "Asian Paints",
     "description": "Ultra-smooth interior emulsion with Teflon surface protection, anti-bacterial shield, and high scrub resistance.",
-    "features": ["Teflon Surface Protector", "Anti-Fungal & Anti-Bacterial", "Rich Matt / Soft Sheen Finish"],
+    "features": [
+      "Teflon Surface Protector",
+      "Anti-Fungal & Anti-Bacterial",
+      "Rich Matt / Soft Sheen Finish"
+    ],
     "image": "/images/products/asian-paints-royale-luxury-emulsion-4l.png",
-    "price": 2450,
     "unit": "4L Can",
     "availability": "in_stock",
     "featured": true,
@@ -27,9 +30,12 @@
     "categoryId": "water-tanks",
     "brand": "Vectus",
     "description": "Premium 4-layer antimicrobial overhead water tank with titanium foam layer and heavy threaded inspection lid.",
-    "features": ["Microban Antimicrobial Technology", "Heavy UV Stabilized Outer Layer", "Threaded Lid Prevents Dust/Insects"],
+    "features": [
+      "Microban Antimicrobial Technology",
+      "Heavy UV Stabilized Outer Layer",
+      "Threaded Lid Prevents Dust/Insects"
+    ],
     "image": "/images/products/vectus-granito-water-tank-1000l.webp",
-    "price": 8900,
     "unit": "1000 Litre Unit",
     "availability": "in_stock",
     "featured": true,
@@ -48,9 +54,12 @@
     "categoryId": "plumbing-pipes",
     "brand": "Finolex",
     "description": "SDR 11 certified hot and cold potable water piping, resistant to scaling and corrosion at high pressures.",
-    "features": ["Temperature Resistance up to 93°C", "Lead-Free Food Safe Formulation", "Low Thermal Expansion"],
+    "features": [
+      "Temperature Resistance up to 93°C",
+      "Lead-Free Food Safe Formulation",
+      "Low Thermal Expansion"
+    ],
     "image": "/images/products/finolex-flowguard-plus-cpvc-pipe-1inch.jpg",
-    "price": 420,
     "unit": "3 Meter Length",
     "availability": "in_stock",
     "featured": true,
@@ -69,9 +78,12 @@
     "categoryId": "electrical",
     "brand": "Havells",
     "description": "Flame-retardant polycarbonate front plate with soft-click silver contact 6A switches and indicator socket.",
-    "features": ["Zero Sparking Silver Inlay", "UV Protected Anti-Fading White", "Child Safety Shuttered Socket"],
+    "features": [
+      "Zero Sparking Silver Inlay",
+      "UV Protected Anti-Fading White",
+      "Child Safety Shuttered Socket"
+    ],
     "image": "https://images.unsplash.com/photo-1590327813360-fdbca9ec1cc6?auto=format&fit=crop&w=800&q=80",
-    "price": 680,
     "unit": "Complete Plate Set",
     "availability": "in_stock",
     "featured": true,
@@ -90,9 +102,12 @@
     "categoryId": "motors-pumps",
     "brand": "Crompton",
     "description": "High-suction self-priming regenerative water pump with 100% copper winding and thermal overload protector.",
-    "features": ["100% Copper Winding Motor", "Anti-Rust Brass Impeller", "Self Priming up to 8 Meters"],
+    "features": [
+      "100% Copper Winding Motor",
+      "Anti-Rust Brass Impeller",
+      "Self Priming up to 8 Meters"
+    ],
     "image": "https://images.unsplash.com/photo-1534641614095-6222aed9bdd6?auto=format&fit=crop&w=800&q=80",
-    "price": 3850,
     "unit": "1 Unit",
     "availability": "in_stock",
     "featured": true,
@@ -111,9 +126,12 @@
     "categoryId": "taps-sanitary",
     "brand": "Jaquar",
     "description": "Solid forged brass bathroom tap with multi-layer high-luster mirror chrome finish and smooth ceramic disc cartridge.",
-    "features": ["10-Year Leak-Proof Ceramic Disc", "Aerated Soft Water Flow", "Corrosion Resistant Chrome"],
+    "features": [
+      "10-Year Leak-Proof Ceramic Disc",
+      "Aerated Soft Water Flow",
+      "Corrosion Resistant Chrome"
+    ],
     "image": "https://images.unsplash.com/photo-1761353854551-361b1c804849?auto=format&fit=crop&w=800&q=80",
-    "price": 1150,
     "unit": "Piece",
     "availability": "in_stock",
     "featured": true,
@@ -132,9 +150,12 @@
     "categoryId": "hardware-fittings",
     "brand": "Godrej",
     "description": "The gold-standard security padlock with hardened steel shackle and 8 brass levers resistant to hacksaws and crowbars.",
-    "features": ["Hardened Steel Shackle", "8 Brass Levers Mechanism", "Corrosion Proof Solid Brass Body"],
+    "features": [
+      "Hardened Steel Shackle",
+      "8 Brass Levers Mechanism",
+      "Corrosion Proof Solid Brass Body"
+    ],
     "image": "https://images.unsplash.com/photo-1612034834415-72a023db0303?auto=format&fit=crop&w=800&q=80",
-    "price": 620,
     "unit": "Piece with 3 Keys",
     "availability": "in_stock",
     "featured": false,
@@ -153,7 +174,11 @@
     "categoryId": "pvc-doors",
     "brand": "Sintex",
     "description": "Completely waterproof and termite-proof heavy-gauge rigid PVC door with realistic teak wood grain finish.",
-    "features": ["100% Water & Moisture Proof", "Termite and Borer Resistant", "Reinforced Hinge Core"],
+    "features": [
+      "100% Water & Moisture Proof",
+      "Termite and Borer Resistant",
+      "Reinforced Hinge Core"
+    ],
     "image": "https://images.unsplash.com/photo-1530982937671-bc00141b5d79?auto=format&fit=crop&w=800&q=80",
     "unit": "Door Leaf",
     "availability": "available_on_order",
@@ -173,9 +198,12 @@
     "categoryId": "construction-materials",
     "brand": "Dr. Fixit",
     "description": "Integral liquid waterproofing compound for concrete and plaster work that prevents dampness and efflorescence.",
-    "features": ["Reduces Water Permeability", "Improves Workability of Mix", "Prevents Cracking & Rebar Rusting"],
+    "features": [
+      "Reduces Water Permeability",
+      "Improves Workability of Mix",
+      "Prevents Cracking & Rebar Rusting"
+    ],
     "image": "https://images.unsplash.com/photo-1674485169641-bcb2bf6f1df9?auto=format&fit=crop&w=800&q=80",
-    "price": 690,
     "unit": "5 Litre Can",
     "availability": "in_stock",
     "featured": false,
@@ -194,9 +222,12 @@
     "categoryId": "adhesives-sealants",
     "brand": "Pidilite",
     "description": "Specialized synthetic resin adhesive providing superior water resistance for marine plywood and kitchen woodwork.",
-    "features": ["Withstands 48 Hours Boiling Water Test", "Superior Bond Strength", "Fast Setting Formula"],
+    "features": [
+      "Withstands 48 Hours Boiling Water Test",
+      "Superior Bond Strength",
+      "Fast Setting Formula"
+    ],
     "image": "https://images.unsplash.com/photo-1683115094879-40096f84cc6a?auto=format&fit=crop&w=800&q=80",
-    "price": 1280,
     "unit": "5kg Bucket",
     "availability": "in_stock",
     "featured": false,
@@ -215,9 +246,12 @@
     "categoryId": "tarpaulins-utility",
     "brand": "Silpaulin",
     "description": "Cross-laminated multi-layered film tarpaulin with ultrasonic welded brass eyelets for agricultural and monsoon site cover.",
-    "features": ["100% Waterproof & UV Treated", "Tear & Puncture Proof Cross Film", "Heavy Brass Reinforced Eyelets"],
+    "features": [
+      "100% Waterproof & UV Treated",
+      "Tear & Puncture Proof Cross Film",
+      "Heavy Brass Reinforced Eyelets"
+    ],
     "image": "https://images.unsplash.com/photo-1773394089891-388d59e8df81?auto=format&fit=crop&w=800&q=80",
-    "price": 1650,
     "unit": "Sheet",
     "availability": "in_stock",
     "featured": false,
@@ -236,9 +270,12 @@
     "categoryId": "engines-machinery",
     "brand": "Bosch",
     "description": "High performance 670W angle grinder designed for continuous cutting, grinding, and rust removal on metals and tiles.",
-    "features": ["670 Watts Robust Copper Motor", "Burst Proof Protective Guard", "Slim Ergonomic Grip"],
+    "features": [
+      "670 Watts Robust Copper Motor",
+      "Burst Proof Protective Guard",
+      "Slim Ergonomic Grip"
+    ],
     "image": "https://images.unsplash.com/photo-1790244905268-22137f65ad6a?auto=format&fit=crop&w=800&q=80",
-    "price": 2750,
     "unit": "Unit with Guard & Handle",
     "availability": "in_stock",
     "featured": true,
@@ -257,7 +294,11 @@
     "categoryId": "engines-machinery",
     "brand": "Kirloskar",
     "description": "Heavy cast-iron diesel power unit built for irrigation pumps, threshers, and remote agricultural applications.",
-    "features": ["Fuel Efficient Direct Injection", "Heavy Duty Flywheel", "Rugged Cast Iron Construction"],
+    "features": [
+      "Fuel Efficient Direct Injection",
+      "Heavy Duty Flywheel",
+      "Rugged Cast Iron Construction"
+    ],
     "image": "https://images.unsplash.com/photo-1700318092011-6e4666e94ab5?auto=format&fit=crop&w=800&q=80",
     "unit": "Engine Unit",
     "availability": "available_on_order",
@@ -277,9 +318,12 @@
     "categoryId": "plumbing-pipes",
     "brand": "Ashirvad",
     "description": "Push-fit rubber ring jointed drainage pipe providing 100% leak-proof sanitation lines without solvent cementing.",
-    "features": ["Integrated Rubber Ring Joint", "UV Resistant for Exterior Riser Ducts", "Smooth Non-Clogging Inner Bore"],
+    "features": [
+      "Integrated Rubber Ring Joint",
+      "UV Resistant for Exterior Riser Ducts",
+      "Smooth Non-Clogging Inner Bore"
+    ],
     "image": "https://images.unsplash.com/photo-1560636201-c08c2b24e147?auto=format&fit=crop&w=800&q=80",
-    "price": 630,
     "unit": "3 Meter Pipe",
     "availability": "in_stock",
     "featured": false,
@@ -298,9 +342,12 @@
     "categoryId": "paints",
     "brand": "Berger",
     "description": "PU & silicon technology exterior wall paint with 7-year performance warranty against harsh sun and monsoon rains.",
-    "features": ["7 Years Anti-Fading Warranty", "Silicon Water-Beading Formula", "Algal and Fungal Defense"],
+    "features": [
+      "7 Years Anti-Fading Warranty",
+      "Silicon Water-Beading Formula",
+      "Algal and Fungal Defense"
+    ],
     "image": "/images/products/berger-weathercoat-long-life-7-10l.jpg",
-    "price": 4650,
     "unit": "10L Bucket",
     "availability": "in_stock",
     "featured": false,
@@ -319,9 +366,12 @@
     "categoryId": "taps-sanitary",
     "brand": "Watertec",
     "description": "High-impact polymer body with chrome plating, flexible stainless steel hose, and wall mounting bracket.",
-    "features": ["No Corrosion or Rust", "Heavy Flexible SS Braided Hose", "Comfort Trigger Operation"],
+    "features": [
+      "No Corrosion or Rust",
+      "Heavy Flexible SS Braided Hose",
+      "Comfort Trigger Operation"
+    ],
     "image": "https://images.unsplash.com/photo-1561361398-d1f7b6cfee79?auto=format&fit=crop&w=800&q=80",
-    "price": 490,
     "unit": "Full Kit with Bracket",
     "availability": "in_stock",
     "featured": false,
@@ -340,9 +390,12 @@
     "categoryId": "hand-power-tools",
     "brand": "Stanley",
     "description": "Professional-grade claw hammer with bi-material grip, anti-vibration technology, and forged steel head.",
-    "features": ["Forged Steel Head & Claw", "Anti-Vibration Rubber Grip", "Balanced Weight Distribution"],
+    "features": [
+      "Forged Steel Head & Claw",
+      "Anti-Vibration Rubber Grip",
+      "Balanced Weight Distribution"
+    ],
     "image": "https://images.unsplash.com/photo-1607870411816-fb70b9d7da6a?auto=format&fit=crop&w=800&q=80",
-    "price": 720,
     "unit": "Piece",
     "availability": "in_stock",
     "featured": true,
@@ -361,9 +414,12 @@
     "categoryId": "hand-power-tools",
     "brand": "Taparia",
     "description": "Chrome vanadium steel combination spanner set with bright mirror finish for professional and home use.",
-    "features": ["Chrome Vanadium Steel", "Mirror Polished Finish", "Includes Pouch Storage"],
+    "features": [
+      "Chrome Vanadium Steel",
+      "Mirror Polished Finish",
+      "Includes Pouch Storage"
+    ],
     "image": "https://images.unsplash.com/photo-1623160850502-9bd1bfeec545?auto=format&fit=crop&w=800&q=80",
-    "price": 1850,
     "unit": "Set of 12",
     "availability": "in_stock",
     "featured": false,
@@ -382,9 +438,12 @@
     "categoryId": "hand-power-tools",
     "brand": "Bosch",
     "description": "Professional 600W impact drill with variable speed and hammer function for concrete, wood, and metal drilling.",
-    "features": ["600 Watt Motor", "Variable Speed & Hammer Function", "13mm Keyless Chuck"],
+    "features": [
+      "600 Watt Motor",
+      "Variable Speed & Hammer Function",
+      "13mm Keyless Chuck"
+    ],
     "image": "https://images.unsplash.com/photo-1689935421853-cb23a0bc92e4?auto=format&fit=crop&w=800&q=80",
-    "price": 3200,
     "unit": "Unit with Case",
     "availability": "in_stock",
     "featured": true,
@@ -403,9 +462,12 @@
     "categoryId": "safety-equipment",
     "brand": "3M",
     "description": "Lightweight ventilated hard hat with 4-point suspension system meeting IS 2925 safety standards.",
-    "features": ["IS 2925 & EN 397 Certified", "4-Point Ratchet Suspension", "Ventilated Lightweight Shell"],
+    "features": [
+      "IS 2925 & EN 397 Certified",
+      "4-Point Ratchet Suspension",
+      "Ventilated Lightweight Shell"
+    ],
     "image": "https://images.unsplash.com/photo-1582489853490-cd3a53eb4530?auto=format&fit=crop&w=800&q=80",
-    "price": 450,
     "unit": "Piece",
     "availability": "in_stock",
     "featured": true,
@@ -424,9 +486,12 @@
     "categoryId": "safety-equipment",
     "brand": "Karam",
     "description": "HPPE fiber cut-resistant gloves with nitrile foam coating for grip in wet and dry conditions.",
-    "features": ["EN388 Cut Level B Rated", "Nitrile Foam Coated Palm", "Machine Washable"],
+    "features": [
+      "EN388 Cut Level B Rated",
+      "Nitrile Foam Coated Palm",
+      "Machine Washable"
+    ],
     "image": "https://images.unsplash.com/photo-1634852836003-c0aa5b67d243?auto=format&fit=crop&w=800&q=80",
-    "price": 280,
     "unit": "Pair",
     "availability": "in_stock",
     "featured": false,
@@ -445,9 +510,12 @@
     "categoryId": "agricultural-watering",
     "brand": "Supreme",
     "description": "3-layer reinforced PVC garden hose with high burst pressure rating and UV-stabilized outer layer.",
-    "features": ["3-Layer Reinforced Construction", "UV Stabilized Outer", "High Burst Pressure"],
+    "features": [
+      "3-Layer Reinforced Construction",
+      "UV Stabilized Outer",
+      "High Burst Pressure"
+    ],
     "image": "https://images.unsplash.com/photo-1774647001664-90f85d4da5bd?auto=format&fit=crop&w=800&q=80",
-    "price": 780,
     "unit": "20 Metre Roll",
     "availability": "in_stock",
     "featured": true,
@@ -466,9 +534,12 @@
     "categoryId": "agricultural-watering",
     "brand": "Finolex",
     "description": "10-pattern adjustable spray nozzle with ergonomic trigger lock for garden watering and agricultural spraying.",
-    "features": ["10 Spray Pattern Settings", "Ergonomic Trigger Lock", "Universal Hose Connector"],
+    "features": [
+      "10 Spray Pattern Settings",
+      "Ergonomic Trigger Lock",
+      "Universal Hose Connector"
+    ],
     "image": "https://images.unsplash.com/photo-1748679432608-63c52da2ec07?auto=format&fit=crop&w=800&q=80",
-    "price": 320,
     "unit": "Piece",
     "availability": "in_stock",
     "featured": false,
@@ -487,9 +558,12 @@
     "categoryId": "water-tanks",
     "brand": "Vectus",
     "description": "Entry-level 3-layer food-grade overhead water tank with UV protection and secure threaded lid.",
-    "features": ["UV Stabilized 3-Layer", "Food-Grade Inner Layer", "5 Year Manufacturer Warranty"],
+    "features": [
+      "UV Stabilized 3-Layer",
+      "Food-Grade Inner Layer",
+      "5 Year Manufacturer Warranty"
+    ],
     "image": "https://images.unsplash.com/photo-1787672358293-7d58b1fc2d6c?auto=format&fit=crop&w=800&q=80",
-    "price": 4200,
     "unit": "500 Litre Unit",
     "availability": "in_stock",
     "featured": false,
@@ -508,7 +582,11 @@
     "categoryId": "motors-pumps",
     "brand": "Texmo",
     "description": "Stainless steel 4-inch borewell submersible pump with sand-resistant motor for deep well applications.",
-    "features": ["Sand-Resistant Motor", "Stainless Steel Body", "100% Copper Winding"],
+    "features": [
+      "Sand-Resistant Motor",
+      "Stainless Steel Body",
+      "100% Copper Winding"
+    ],
     "image": "https://images.unsplash.com/photo-1778226818989-0afea75bf9e7?auto=format&fit=crop&w=800&q=80",
     "unit": "Pump Unit",
     "availability": "enquire_only",
@@ -528,9 +606,12 @@
     "categoryId": "electrical",
     "brand": "Polycab",
     "description": "ISI-marked PVC insulated annealed copper conductor wire for domestic wiring with flame retardant outer.",
-    "features": ["100% Pure Copper Conductor", "Flame Retardant (FR) Grade", "IS 694 Certified"],
+    "features": [
+      "100% Pure Copper Conductor",
+      "Flame Retardant (FR) Grade",
+      "IS 694 Certified"
+    ],
     "image": "https://images.unsplash.com/photo-1607631755187-298a3f9a640a?auto=format&fit=crop&w=800&q=80",
-    "price": 2950,
     "unit": "90 Metre Roll",
     "availability": "in_stock",
     "featured": false,
@@ -549,9 +630,12 @@
     "categoryId": "adhesives-sealants",
     "brand": "Pidilite",
     "description": "Two-part epoxy compound for fast and permanent sealing of leaks in pipes, tanks, and metal fittings.",
-    "features": ["Sets in 30 Minutes", "Water & Oil Resistant", "Bonds to Metal, PVC, Concrete"],
+    "features": [
+      "Sets in 30 Minutes",
+      "Water & Oil Resistant",
+      "Bonds to Metal, PVC, Concrete"
+    ],
     "image": "https://images.unsplash.com/photo-1560755341-c5417203d21c?auto=format&fit=crop&w=800&q=80",
-    "price": 85,
     "unit": "100g Pack",
     "availability": "in_stock",
     "featured": false,

@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { X, Check, ShoppingCart, MessageSquare, Plus, Minus, Tag, Info } from "lucide-react";
 import { Product } from "@/types";
-import { formatINR, cleanPhoneForWhatsApp } from "@/lib/utils";
+import { cleanPhoneForWhatsApp } from "@/lib/utils";
 import { useCart } from "@/context/cart-context";
 import { getCompanyConfig } from "@/lib/data-provider";
 
@@ -32,7 +32,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
 
   const handleDirectWhatsApp = () => {
     const phone = cleanPhoneForWhatsApp(company.whatsapp);
-    const message = `*Product Inquiry — Green Hardwares*\n\nI am interested in:\n*${product.name}*\nBrand: ${product.brand}\nUnit: ${product.unit}\nQuantity required: ${quantity}\n\nPlease share current price and stock status.`;
+    const message = `*Product Inquiry — Green Hardwares*\n\nI am interested in:\n*${product.name}*\nBrand: ${product.brand}\nUnit: ${product.unit}\nQuantity required: ${quantity}\n\nPlease share stock status and quotation.`;
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, "_blank");
   };
 
@@ -98,22 +98,6 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                 <h3 className="text-xl sm:text-2xl font-bold text-[#0B2419] leading-snug">
                   {product.name}
                 </h3>
-
-                {/* Price Display */}
-                <div className="flex items-baseline gap-2 pt-1">
-                  {typeof product.price === "number" ? (
-                    <>
-                      <span className="text-2xl font-extrabold text-[#123D2A]">
-                        {formatINR(product.price)}
-                      </span>
-                      <span className="text-xs text-[#5F6C63]">/ {product.unit}</span>
-                    </>
-                  ) : (
-                    <span className="text-lg font-bold text-[#123D2A] italic">
-                      Price on Enquiry
-                    </span>
-                  )}
-                </div>
 
                 <p className="text-xs sm:text-sm text-[#5F6C63] leading-relaxed">
                   {product.description}
@@ -208,10 +192,10 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                   <span>Ask Store on WhatsApp</span>
                 </button>
 
-                {/* Demo Notice */}
+                {/* Catalogue Notice */}
                 <div className="flex items-center gap-1.5 text-[10px] text-[#5F6C63] justify-center pt-1">
                   <Info className="w-3 h-3 text-[#123D2A]" />
-                  <span>Representative demo catalogue item. Confirm actual stock via WhatsApp.</span>
+                  <span>Confirm stock availability and quotation directly via WhatsApp.</span>
                 </div>
               </div>
             </div>

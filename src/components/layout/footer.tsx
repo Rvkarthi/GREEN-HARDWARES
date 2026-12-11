@@ -143,7 +143,7 @@ export function Footer() {
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#F5F1E7]/60">
           <p className="text-center md:text-left max-w-2xl leading-relaxed text-[11px]">
             © {new Date().getFullYear()} Green Hardwares. All rights reserved. Registered hardware store in Tamil Nadu, India.
-            Prices and stock representations are for catalogue demonstration.
+            Product listings and stock representations are for catalogue demonstration.
           </p>
 
           <div className="flex items-center gap-4 text-[11px]">

@@ -6,7 +6,6 @@ import Link from "next/link";
 import { Search, X, ArrowRight, Tag } from "lucide-react";
 import { getProducts, getCategories } from "@/lib/data-provider";
 import { Product, ProductCategory } from "@/types";
-import { formatINR } from "@/lib/utils";
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -158,13 +157,14 @@ export function SearchModal({ isOpen, onClose, onSelectProduct }: SearchModalPro
                     </div>
                     <div className="space-y-2">
                       {filteredProducts.map((p) => (
-                        <div
+                        <Link
                           key={p.id}
+                          href={`/products?category=${encodeURIComponent(p.categoryId)}&product=${encodeURIComponent(p.id)}`}
                           onClick={() => {
                             if (onSelectProduct) {
                               onSelectProduct(p);
-                              onClose();
                             }
+                            onClose();
                           }}
                           className="flex items-center gap-3 p-2.5 rounded-xl bg-white hover:bg-[#FAF8F4] border border-[#E3DDD0] transition cursor-pointer group"
                         >
@@ -185,12 +185,8 @@ export function SearchModal({ isOpen, onClose, onSelectProduct }: SearchModalPro
                               <span className="font-medium text-[#123D2A]">{p.brand}</span> · {p.unit}
                             </div>
                           </div>
-                          <div className="text-right shrink-0">
-                            <span className="text-xs font-bold text-[#123D2A]">
-                              {formatINR(p.price)}
-                            </span>
-                          </div>
-                        </div>
+                          <ArrowRight className="w-4 h-4 text-[#5F6C63] group-hover:translate-x-1 group-hover:text-[#123D2A] transition-all shrink-0" />
+                        </Link>
                       ))}
                     </div>
                   </div>

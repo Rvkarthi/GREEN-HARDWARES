@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { CartItem, Product } from "@/types";
-import { cleanPhoneForWhatsApp, formatINR } from "@/lib/utils";
+import { cleanPhoneForWhatsApp } from "@/lib/utils";
 import { getCompanyConfig } from "@/lib/data-provider";
 
 interface CartContextType {
@@ -12,8 +12,6 @@ interface CartContextType {
   updateQuantity: (productId: string, quantity: number) => void;
   clearCart: () => void;
   totalItemCount: number;
-  subtotal: number;
-  hasEnquiryItems: boolean;
   isCartOpen: boolean;
   setIsCartOpen: (open: boolean) => void;
   generateWhatsAppOrderUrl: (customerName?: string, notes?: string) => string;
@@ -88,20 +86,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const totalItemCount = items.reduce((sum, item) => sum + item.quantity, 0);
 
-  const subtotal = items.reduce((sum, item) => {
-    if (typeof item.product.price === "number") {
-      return sum + item.product.price * item.quantity;
-    }
-    return sum;
-  }, 0);
-
-  const hasEnquiryItems = items.some((item) => item.product.price === undefined);
-
   const generateWhatsAppOrderUrl = (customerName?: string, notes?: string): string => {
     const company = getCompanyConfig();
     const phone = cleanPhoneForWhatsApp(company.whatsapp);
 
-    let message = `*Green Hardwares — Order & Price Enquiry*\n`;
+    let message = `*Green Hardwares — Material Enquiry*\n`;
     message += `──────────────────────\n`;
     if (customerName && customerName.trim()) {
       message += `*Customer Name:* ${customerName.trim()}\n`;
@@ -113,20 +102,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
     items.forEach((item, index) => {
       const p = item.product;
-      const priceText =
-        typeof p.price === "number"
-          ? `${formatINR(p.price)} x ${item.quantity} = ${formatINR(p.price * item.quantity)}`
-          : `[Price on Enquiry] x ${item.quantity}`;
-      message += `${index + 1}. *${p.name}*\n   Brand: ${p.brand} | Unit: ${p.unit}\n   Qty: ${item.quantity} (${priceText})\n\n`;
+      message += `${index + 1}. *${p.name}*\n   Brand: ${p.brand} | Unit: ${p.unit}\n   Qty: ${item.quantity}\n\n`;
     });
 
     message += `──────────────────────\n`;
-    if (subtotal > 0) {
-      message += `*Estimated Subtotal:* ${formatINR(subtotal)}${hasEnquiryItems ? " (+ Enquiry Items)" : ""}\n`;
-    } else {
-      message += `*Pricing:* To be confirmed by store staff\n`;
-    }
-    message += `\n_Please confirm stock availability, delivery options, and final bill amount._`;
+    message += `_Please confirm stock availability, quotation, and delivery options._`;
 
     return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
   };
@@ -140,8 +120,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         updateQuantity,
         clearCart,
         totalItemCount,
-        subtotal,
-        hasEnquiryItems,
         isCartOpen,
         setIsCartOpen,
         generateWhatsAppOrderUrl,

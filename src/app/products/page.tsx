@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import { Search, Info, ArrowUpDown, X } from "lucide-react";
 import { Product, ProductCategory } from "@/types";
 import { getProducts, getCategories, defaultProducts, defaultCategories } from "@/lib/data-provider";
@@ -13,15 +13,24 @@ import { CartDrawer } from "@/components/cart/cart-drawer";
 
 function ProductsContent() {
   const searchParams = useSearchParams();
+  const router = useRouter();
   const initialCategory = searchParams.get("category") || "all";
   const initialSearch = searchParams.get("search") || "";
+  const initialProductParam = searchParams.get("product");
 
   const [products, setProducts] = useState<Product[]>(defaultProducts);
   const [categories, setCategories] = useState<ProductCategory[]>(defaultCategories);
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
   const [searchQuery, setSearchQuery] = useState<string>(initialSearch);
   const [sortBy, setSortBy] = useState<string>("featured");
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(() => {
+    if (!initialProductParam) return null;
+    return (
+      defaultProducts.find(
+        (p) => p.id === initialProductParam || p.slug === initialProductParam
+      ) ?? null
+    );
+  });
 
   useEffect(() => {
     setProducts(getProducts());
@@ -40,8 +49,27 @@ function ProductsContent() {
     const cat = searchParams.get("category");
     if (cat) setSelectedCategory(cat);
     const q = searchParams.get("search");
-    if (q) setSearchQuery(q);
-  }, [searchParams]);
+    if (q !== null) setSearchQuery(q);
+    const prodParam = searchParams.get("product");
+    if (prodParam) {
+      const matched = products.find(
+        (p) => p.id === prodParam || p.slug === prodParam
+      );
+      if (matched) {
+        setSelectedProduct(matched);
+      }
+    }
+  }, [searchParams, products]);
+
+  const handleCloseProductModal = () => {
+    setSelectedProduct(null);
+    if (searchParams.get("product")) {
+      const nextParams = new URLSearchParams(searchParams.toString());
+      nextParams.delete("product");
+      const queryStr = nextParams.toString();
+      router.replace(queryStr ? `/products?${queryStr}` : "/products", { scroll: false });
+    }
+  };
 
   const filteredProducts = useMemo(() => {
     return products.filter((p) => {
@@ -59,12 +87,6 @@ function ProductsContent() {
 
   const sortedProducts = useMemo(() => {
     const list = [...filteredProducts];
-    if (sortBy === "price-low") {
-      return list.sort((a, b) => (a.price ?? 999999) - (b.price ?? 999999));
-    }
-    if (sortBy === "price-high") {
-      return list.sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
-    }
     if (sortBy === "name-asc") {
       return list.sort((a, b) => a.name.localeCompare(b.name));
     }
@@ -101,7 +123,7 @@ function ProductsContent() {
           <div className="mb-8 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 flex items-start gap-3 text-xs">
             <Info className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
             <div>
-              <span className="font-bold">Catalogue Note:</span> Product prices, units, and availability listed here represent demo store catalog data. All final orders, bulk discounts, and transport rates are finalized directly via store WhatsApp or at our counter in Tamil Nadu.
+              <span className="font-bold">Catalogue Note:</span> Product units and availability listed here represent our store catalogue. All quotations, bulk discounts, and transport rates are finalized directly via store WhatsApp or at our counter in Kuthalam, Tamil Nadu.
             </div>
           </div>
 
@@ -143,8 +165,6 @@ function ProductsContent() {
                   className="flex-1 md:flex-none text-xs bg-[#FAF8F4] border border-[#E3DDD0] rounded-xl px-3 py-2 text-[#0B2419] font-medium focus:outline-none focus:ring-1 focus:ring-[#123D2A]"
                 >
                   <option value="featured">Featured</option>
-                  <option value="price-low">Price: Low - High</option>
-                  <option value="price-high">Price: High - Low</option>
                   <option value="name-asc">Name: A - Z</option>
                   <option value="name-desc">Name: Z - A</option>
                 </select>
@@ -243,7 +263,7 @@ function ProductsContent() {
       {/* Product Detail Modal */}
       <ProductDetailModal
         product={selectedProduct}
-        onClose={() => setSelectedProduct(null)}
+        onClose={handleCloseProductModal}
       />
     </div>
   );

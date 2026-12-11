@@ -2,14 +2,46 @@ import React from "react";
 import companyData from "@/data/company.json";
 import productsData from "@/data/products.json";
 
+const serializeJsonLd = (data: unknown) =>
+  JSON.stringify(data).replace(/</g, "\\u003c");
+
+export function WebSiteJsonLd() {
+  const domain = companyData.seo.productionDomain.replace(/\/+$/, "");
+
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${domain}/#website`,
+    name: companyData.name,
+    alternateName: [
+      `${companyData.name} ${companyData.address.city}`,
+      `${companyData.name} Mayiladuthurai`,
+    ],
+    url: `${domain}/`,
+    publisher: {
+      "@id": `${domain}/#store`,
+    },
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(websiteSchema) }}
+    />
+  );
+}
+
 export function StoreJsonLd() {
+  const domain = companyData.seo.productionDomain.replace(/\/+$/, "");
+
   const storeSchema = {
     "@context": "https://schema.org",
     "@type": ["HardwareStore", "LocalBusiness", "Store"],
-    "@id": `${companyData.seo.productionDomain}/#store`,
+    "@id": `${domain}/#store`,
     name: companyData.name,
+    alternateName: `${companyData.name} ${companyData.address.city}`,
     description: companyData.seo.siteDescription,
-    url: companyData.seo.productionDomain,
+    url: `${domain}/`,
     telephone: companyData.phone,
     email: companyData.email,
     image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80",
@@ -93,17 +125,6 @@ export function StoreJsonLd() {
             name: p.brand,
           },
           description: p.description,
-          offers: p.price
-            ? {
-                "@type": "Offer",
-                price: p.price,
-                priceCurrency: "INR",
-                availability:
-                  p.availability === "in_stock"
-                    ? "https://schema.org/InStock"
-                    : "https://schema.org/PreOrder",
-              }
-            : undefined,
         },
       })),
     },
@@ -142,7 +163,7 @@ export function StoreJsonLd() {
         name: "How can I get an instant price quotation for my building project in Mayiladuthurai or Kuthalam?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "You can contact our store counter via WhatsApp at +91 63816 44177 with your product list for immediate pricing and delivery schedules.",
+          text: `You can contact our store counter via WhatsApp at ${companyData.phone} with your product list for immediate pricing and delivery schedules.`,
         },
       },
     ],
@@ -152,11 +173,11 @@ export function StoreJsonLd() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(storeSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(storeSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
       />
     </>
   );

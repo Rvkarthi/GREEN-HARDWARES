@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import { ShoppingCart, Check, Eye } from "lucide-react";
 import { Product } from "@/types";
-import { formatINR } from "@/lib/utils";
 import { useCart } from "@/context/cart-context";
 import { LazyImage } from "@/components/ui/lazy-image";
 
@@ -78,20 +77,12 @@ export function ProductCard({ product, onOpenDetails }: ProductCardProps) {
           </p>
         </div>
 
-        {/* Price & Action Row */}
+        {/* Action Row */}
         <div className="pt-2 sm:pt-3 border-t border-[#F5F1E7] flex items-center justify-between gap-1.5">
-          <div className="min-w-0">
-            <div className="text-[10px] sm:text-xs text-[#5F6C63] leading-none mb-0.5">Price</div>
-            <div className="text-xs sm:text-sm md:text-base font-extrabold text-[#123D2A] leading-snug">
-              {typeof product.price === "number" ? (
-                formatINR(product.price)
-              ) : (
-                <span className="text-[10px] sm:text-xs font-semibold text-[#5F6C63] italic">
-                  Enquire
-                </span>
-              )}
-            </div>
-          </div>
+          <span className="text-[11px] sm:text-xs font-semibold text-[#123D2A] flex items-center gap-1">
+            <Eye className="w-3.5 h-3.5" />
+            <span>Details</span>
+          </span>
 
           <div className="flex items-center gap-1 shrink-0">
             {/* Quick Add To Cart Button */}

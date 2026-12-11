@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { X, Trash2, Plus, Minus, MessageSquare, ShoppingCart, ArrowRight } from "lucide-react";
 import { useCart } from "@/context/cart-context";
-import { formatINR } from "@/lib/utils";
 
 export function CartDrawer() {
   const {
@@ -15,8 +14,6 @@ export function CartDrawer() {
     removeFromCart,
     clearCart,
     totalItemCount,
-    subtotal,
-    hasEnquiryItems,
     generateWhatsAppOrderUrl,
   } = useCart();
 
@@ -121,15 +118,9 @@ export function CartDrawer() {
                           </div>
 
                           <div className="flex items-center justify-between mt-2 pt-2 border-t border-[#F5F1E7]">
-                            <div className="text-xs font-bold text-[#123D2A]">
-                              {typeof p.price === "number" ? (
-                                formatINR(p.price * item.quantity)
-                              ) : (
-                                <span className="text-[#5F6C63] font-normal italic">
-                                  Enquire for Price
-                                </span>
-                              )}
-                            </div>
+                            <span className="text-[11px] font-medium text-[#5F6C63]">
+                              Qty: {item.quantity}
+                            </span>
 
                             <div className="flex items-center border border-[#E3DDD0] rounded-lg bg-[#FAF8F4] overflow-hidden">
                               <button
@@ -190,7 +181,7 @@ export function CartDrawer() {
                     </label>
                     <textarea
                       rows={2}
-                      placeholder="e.g. Need delivery to site near Palani Road. Check if 50m roll is available."
+                      placeholder="e.g. Need delivery to site near Kuthalam Bus Stand. Check if 50m roll is available."
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       className="w-full text-xs px-3 py-2 border border-[#E3DDD0] rounded-lg bg-[#FAF8F4] focus:outline-none focus:ring-1 focus:ring-[#123D2A] resize-none"
@@ -204,18 +195,11 @@ export function CartDrawer() {
           {/* Footer Checkout */}
           {items.length > 0 && (
             <div className="p-5 border-t border-[#E3DDD0] bg-[#F5F1E7] space-y-3">
-              <div className="space-y-1.5">
-                <div className="flex justify-between items-center text-sm font-semibold text-[#0B2419]">
-                  <span>Estimated Total:</span>
-                  <span className="text-base text-[#123D2A]">
-                    {subtotal > 0 ? formatINR(subtotal) : "Enquiry Pricing"}
-                  </span>
-                </div>
-                {hasEnquiryItems && (
-                  <p className="text-[11px] text-[#5F6C63]">
-                    * Cart contains items priced on enquiry. Total excludes these items.
-                  </p>
-                )}
+              <div className="flex justify-between items-center text-sm font-semibold text-[#0B2419]">
+                <span>Total Items Selected:</span>
+                <span className="text-base text-[#123D2A]">
+                  {totalItemCount} {totalItemCount === 1 ? "item" : "items"}
+                </span>
               </div>
 
               <button
@@ -228,7 +212,7 @@ export function CartDrawer() {
               </button>
 
               <p className="text-[10px] text-center text-[#5F6C63] leading-tight">
-                Clicking opens WhatsApp with your itemized bill. Green Hardwares staff will review stock, delivery details, and final payment with you directly.
+                Clicking opens WhatsApp with your itemized list. Green Hardwares staff will review stock, quotation, and delivery details with you directly.
               </p>
             </div>
           )}

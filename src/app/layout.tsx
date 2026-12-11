@@ -12,13 +12,19 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(companyData.seo.productionDomain),
+  applicationName: companyData.name,
   title: {
     default: companyData.seo.siteTitle,
-    template: `%s | ${companyData.name}`,
+    template: `%s | ${companyData.name} ${companyData.address.city}`,
   },
   description: companyData.seo.siteDescription,
   keywords: companyData.seo.keywords,
-  authors: [{ name: companyData.name }],
+  authors: [
+    {
+      name: `${companyData.name} ${companyData.address.city}`,
+      url: companyData.seo.productionDomain,
+    },
+  ],
   creator: companyData.name,
   publisher: companyData.name,
   formatDetection: {
@@ -28,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: companyData.seo.productionDomain,
+    url: `${companyData.seo.productionDomain}/`,
     siteName: companyData.name,
     title: companyData.seo.siteTitle,
     description: companyData.seo.siteDescription,
@@ -37,7 +43,7 @@ export const metadata: Metadata = {
         url: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80",
         width: 1200,
         height: 630,
-        alt: "Green Hardwares Showroom and Building Materials",
+        alt: `${companyData.name} ${companyData.address.city} Showroom and Building Materials`,
       },
     ],
   },
@@ -51,7 +57,7 @@ export const metadata: Metadata = {
     google: "google3f4c1c9c08ed38fe",
   },
   alternates: {
-    canonical: companyData.seo.productionDomain,
+    canonical: "/",
   },
   robots: {
     index: true,

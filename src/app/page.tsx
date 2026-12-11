@@ -13,6 +13,7 @@ import { ContactSection } from "@/components/home/contact-section";
 import { WhatsAppCtaBanner } from "@/components/home/whatsapp-cta-banner";
 import { Footer } from "@/components/layout/footer";
 import { CartDrawer } from "@/components/cart/cart-drawer";
+import { WebSiteJsonLd } from "@/components/seo/json-ld";
 import {
   getCompanyConfig,
   getCategories,
@@ -26,6 +27,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[#F5F1E7] text-[#0B2419] pb-20 lg:pb-0">
+      <WebSiteJsonLd />
       {/* Header Navigation */}
       <Navbar />
 

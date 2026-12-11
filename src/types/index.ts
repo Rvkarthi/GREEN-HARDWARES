@@ -60,7 +60,6 @@ export interface Product {
   description: string;
   features: string[];
   image: string;
-  price?: number;
   unit: string;
   availability: "in_stock" | "available_on_order" | "enquire_only" | string;
   featured: boolean;
